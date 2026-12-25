@@ -145,6 +145,16 @@ section[style]{background:rgba(10,15,38,.55)!important}
 .course-card{text-align:center;padding:44px 30px;border-style:dashed}
 .course-card h3{font-size:1.4rem;margin-bottom:10px}
 .course-card p{color:var(--muted);max-width:560px;margin:0 auto}
+
+.jcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:18px;backdrop-filter:blur(14px);transition:transform .2s,border-color .2s,box-shadow .2s;position:relative;overflow:hidden}
+.jcard:before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(#38bdf8,#fb2c5d)}
+.jcard:hover{transform:translateY(-4px);border-color:rgba(251,44,93,.6);box-shadow:0 18px 42px rgba(251,44,93,.18)}
+.jcard .when{display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(251,44,93,.14);border:1px solid rgba(251,44,93,.45);color:#fda4af;font-weight:800;font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase}
+.jcard h3{margin:12px 0 6px;font-size:1.18rem}
+.jcard p{color:var(--muted);font-size:.95rem}
+.jhead{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.jhead .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(56,189,248,.13);border:1px solid rgba(56,189,248,.4)}
+.jhead h3{font-size:1.25rem}
 </style>
 </head>
 <body>
@@ -219,14 +229,16 @@ section[style]{background:rgba(10,15,38,.55)!important}
 <section id="journey" style="background:var(--bg2)"><div class="wrap">
 <div class="sec-head reveal"><span class="kicker">Education &amp; Certifications</span><h2>My journey</h2></div>
 <div class="grid2">
-<div class="timeline reveal">
-<div class="titem"><span class="when">Dec 2024</span><h3>Advanced Diploma in Cyber Security</h3><p>Advanced study in cybersecurity — ethical hacking, defensive techniques and security tooling.</p></div>
-<div class="titem"><span class="when">Dec 2023</span><h3>IT Diploma — BTE Peshawar</h3><p>Board of Technical Education Peshawar. Foundation in information technology, systems and networking.</p></div>
+<div class="reveal">
+<div class="jhead"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2"><path d="M22 9L12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg></div><h3>Education</h3></div>
+<div class="jcard"><span class="when">Dec 2023</span><h3>IT Diploma — BTE Peshawar</h3><p>Board of Technical Education Peshawar. Foundation in information technology, systems and networking.</p></div>
+<div class="jcard"><span class="when">Dec 2024</span><h3>Advanced Diploma in Cyber Security</h3><p>Advanced study in cybersecurity — ethical hacking, defensive techniques and security tooling.</p></div>
 </div>
-<div class="timeline reveal">
-<div class="titem"><span class="when">Certification</span><h3>CEH — Certified Ethical Hacker</h3><p>EC-Council. Offensive techniques understood from the defender's side.</p></div>
-<div class="titem"><span class="when">Certification</span><h3>CCNP — Cisco</h3><p>Advanced enterprise networking: routing, switching and network design.</p></div>
-<div class="titem"><span class="when">Certification</span><h3>CCNA (Advanced) — Cisco</h3><p>Core networking fundamentals, configuration and troubleshooting.</p></div>
+<div class="reveal">
+<div class="jhead"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fb2c5d" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/><path d="M9.5 9l2 2 3.5-3.5"/></svg></div><h3>Certifications</h3></div>
+<div class="jcard"><span class="when">Certification</span><h3>CEH — Certified Ethical Hacker</h3><p>EC-Council. Offensive techniques understood from the defender's side.</p></div>
+<div class="jcard"><span class="when">Certification</span><h3>CCNP — Cisco</h3><p>Advanced enterprise networking: routing, switching and network design.</p></div>
+<div class="jcard"><span class="when">Certification</span><h3>CCNA (Advanced) — Cisco</h3><p>Core networking fundamentals, configuration and troubleshooting.</p></div>
 </div>
 </div></div></section>
 
