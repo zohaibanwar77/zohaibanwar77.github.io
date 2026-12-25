@@ -291,7 +291,7 @@ section[style]{background:rgba(10,15,38,.55)!important}
 </div>
 <div class="card reveal" style="margin-top:22px;text-align:center">
 <h3>💳 How access works</h3>
-<p style="color:var(--muted);max-width:760px;margin:10px auto 20px">Choose a course → pay with Binance Pay, USDT or BTC → send the payment screenshot with your email on Telegram → access is activated on your email subscription. Courses are streaming-only (no downloads) and protected with per-user watermarking.</p>
+<p style="color:var(--muted);max-width:760px;margin:10px auto 20px">Choose a course → pay with Easypaisa/JazzCash (Pakistan) or Binance Pay, USDT or BTC (International) → send the payment screenshot with your email on Telegram → access is activated on your email subscription. Courses are streaming-only (no downloads) and protected with per-user watermarking.</p>
 <div class="cta" style="justify-content:center">
 <a class="btn btn-primary" href="https://t.me/ethicalhackingnetworkinghub" target="_blank" rel="noopener">Join Telegram Channel</a>
 <a class="btn btn-ghost" href="https://whatsapp.com/channel/0029VbEXpgODTkJww0M76i2w" target="_blank" rel="noopener">WhatsApp Channel</a></div>
@@ -398,12 +398,16 @@ document.querySelectorAll('.tag').forEach(t=>{t.onclick=()=>openDetail(t.textCon
 document.getElementById('m-close').onclick=()=>bg.classList.remove('open');
 bg.onclick=e=>{if(e.target===bg)bg.classList.remove('open')};
 addEventListener('keydown',e=>{if(e.key==='Escape')bg.classList.remove('open')});
-const PAYMENT={binancePayId:'',usdtAddress:'',usdtNetwork:'TRC20 / BEP20',btcAddress:''};
+const PAYMENT={easypaisa:'',jazzcash:'',binancePayId:'',usdtAddress:'',usdtNetwork:'TRC20 / BEP20',btcAddress:''};
 function openCourse(name){
  document.getElementById('m-kicker').textContent='Premium Course · Locked';
  document.getElementById('m-title').textContent='🔒 '+name;
  const row=(label,val)=>'<div class="pay-method"><b>'+label+'</b><code>'+(val||'Contact on Telegram to get payment details')+'</code></div>';
  let h='<p>Payment is required to access this course. Pay with any method below — crypto amounts are converted at the live BTC/USDT rate at payment time.</p>';
+ h+='<p><b>🇵🇰 For Pakistan:</b></p>';
+ h+=row('🟢 Easypaisa',PAYMENT.easypaisa);
+ h+=row('🔴 JazzCash',PAYMENT.jazzcash);
+ h+='<p><b>🌍 For International Students:</b></p>';
  h+=row('🟡 Binance Pay ID',PAYMENT.binancePayId);
  h+=row('💵 USDT ('+PAYMENT.usdtNetwork+')',PAYMENT.usdtAddress);
  h+=row('₿ BTC Address',PAYMENT.btcAddress);
