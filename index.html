@@ -278,6 +278,7 @@ section[style]{background:rgba(10,15,38,.55)!important}
 document.getElementById('yr').textContent=new Date().getFullYear();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+setTimeout(()=>document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in')),1500);
 
 
 const cv=document.getElementById('particles'),cx=cv.getContext('2d');let W,H,nodes=[];
@@ -330,17 +331,6 @@ const DETAILS={
 'Windows Administration':['Skill','Managing Windows systems and servers — users, services, updates, security and performance.',[]],
 'Linux':['Skill','Linux administration and command line — servers, security tools and everyday system management.',[]],
 'IT Support':['Skill','Hands-on support for users and systems — solving problems quickly and explaining them clearly.',[]]
-};
-'Threat Detection':['Skill','Spotting malicious activity early — monitoring, analysis and layered controls that catch threats before damage is done.',[]],
-'SIEM':['Skill','Security Information and Event Management — collecting and correlating logs to detect and investigate security incidents.',[]],
-'Incident Response':['Skill','Responding to security incidents methodically — contain, eradicate, recover, and learn from every event.',[]],
-'Malware Analysis':['Skill','Examining malicious files and web shells to understand behavior, impact and how to remove them safely.',[]],
-'IDS/IPS':['Skill','Intrusion detection and prevention systems — watching traffic for attacks and blocking them in real time.',[]],
-'Network Architecture':['Skill','Designing enterprise network architecture — scalable, secure and built for growth from day one.',[]],
-'VLANs':['Skill','Segmenting networks with VLANs for security, performance and clean organization.',[]],
-'VPNs':['Skill','Secure remote access and site-to-site VPNs so teams connect safely from anywhere.',[]],
-'Secure Routing':['Skill','Secure routing protocols and hardened router configuration for enterprise networks.',[]],
-'Access Points':['Skill','Deploying and troubleshooting wireless access points for reliable, secure coverage.',[]],
 const bg=document.getElementById('modal-bg');
 function openDetail(name){const d=DETAILS[name];if(!d)return;
  document.getElementById('m-kicker').textContent=d[0];
