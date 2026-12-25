@@ -259,13 +259,42 @@ section[style]{background:rgba(10,15,38,.55)!important}
 
 
 <section id="courses" style="background:var(--bg2)"><div class="wrap">
-<div class="sec-head reveal"><span class="kicker">Courses</span><h2>Learn with me</h2></div>
-<div class="card course-card reveal">
-<h3>🚀 Courses coming soon</h3>
-<p>I'm preparing practical, professional courses on networking and cybersecurity — CCNA, CCNP, CEH (Certified Ethical Hacker) and defensive security, taught step by step with real labs. For premium Networking, CCNA/CCNP, CEH and cybersecurity courses — including Udemy learning paths and professional study guidance — join my Telegram channel <strong>Ethical Hacking &amp; Networking Hub</strong> for course updates, ethical hacking guidance and daily security tips.</p>
-<div class="cta" style="justify-content:center;margin-top:24px">
+<div class="sec-head reveal"><span class="kicker">Courses</span><h2>Learn with me</h2>
+<p>Premium courses with step-by-step labs. Every course is locked — access is activated on your email after payment. Streaming only, no downloads.</p></div>
+<style>
+.course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:900px){.course-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.course-grid{grid-template-columns:1fr}}
+.locked-course{position:relative;overflow:hidden;text-align:left}
+.locked-course .lock{position:absolute;top:18px;right:18px;font-size:1.5rem;filter:drop-shadow(0 0 10px rgba(251,44,93,.8))}
+.locked-course .lvl{color:#fb2c5d;font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:.72rem}
+.locked-course h3{margin:8px 0 10px;font-size:1.35rem}
+.locked-course p{color:var(--muted);margin-bottom:16px}
+.locked-course .price{font-weight:800;color:#f2b33d;margin-bottom:18px}
+.pay-method{border:1px solid rgba(96,140,255,.4);border-radius:12px;padding:14px 16px;margin-bottom:12px;background:rgba(255,255,255,.03)}
+.pay-method b{color:#fff}
+.pay-method code{display:block;margin-top:6px;color:#7dd3fc;word-break:break-all;font-size:.85rem}
+</style>
+<div class="course-grid">
+<div class="card locked-course reveal"><span class="lock">🔒</span><span class="lvl">Networking</span>
+<h3>CCNA Complete Course</h3><p>Networking fundamentals, subnetting, VLANs, routing, DHCP/DNS/NAT/ACL and full Packet Tracer labs — from zero to Network Engineer.</p>
+<div class="price">Premium · Price on request</div>
+<button class="btn btn-primary" onclick="openCourse('CCNA Complete Course')">🔐 Enroll Now</button></div>
+<div class="card locked-course reveal"><span class="lock">🔒</span><span class="lvl">Cybersecurity</span>
+<h3>CEH Ethical Hacking Course</h3><p>Footprinting, scanning, vulnerability analysis, web security and defensive techniques — practical labs, legal and safe.</p>
+<div class="price">Premium · Price on request</div>
+<button class="btn btn-primary" onclick="openCourse('CEH Ethical Hacking Course')">🔐 Enroll Now</button></div>
+<div class="card locked-course reveal"><span class="lock">🔒</span><span class="lvl">Blue Team</span>
+<h3>SOC Analyst Course</h3><p>SIEM, threat detection, incident response and blue team operations — from basics to SOC analyst job readiness.</p>
+<div class="price">Premium · Price on request</div>
+<button class="btn btn-primary" onclick="openCourse('SOC Analyst Course')">🔐 Enroll Now</button></div>
+</div>
+<div class="card reveal" style="margin-top:22px;text-align:center">
+<h3>💳 How access works</h3>
+<p style="color:var(--muted);max-width:760px;margin:10px auto 20px">Choose a course → pay with Binance Pay, USDT or BTC → send the payment screenshot with your email on Telegram → access is activated on your email subscription. Courses are streaming-only (no downloads) and protected with per-user watermarking.</p>
+<div class="cta" style="justify-content:center">
 <a class="btn btn-primary" href="https://t.me/ethicalhackingnetworkinghub" target="_blank" rel="noopener">Join Telegram Channel</a>
-<a class="btn btn-ghost" href="https://www.linkedin.com/in/zohaibanwar77/" target="_blank" rel="noopener">Follow on LinkedIn</a></div>
+<a class="btn btn-ghost" href="https://whatsapp.com/channel/0029VbEXpgODTkJww0M76i2w" target="_blank" rel="noopener">WhatsApp Channel</a></div>
 </div></div></section>
 
 <section id="contact" class="contact"><div class="wrap">
@@ -369,6 +398,19 @@ document.querySelectorAll('.tag').forEach(t=>{t.onclick=()=>openDetail(t.textCon
 document.getElementById('m-close').onclick=()=>bg.classList.remove('open');
 bg.onclick=e=>{if(e.target===bg)bg.classList.remove('open')};
 addEventListener('keydown',e=>{if(e.key==='Escape')bg.classList.remove('open')});
+const PAYMENT={binancePayId:'',usdtAddress:'',usdtNetwork:'TRC20 / BEP20',btcAddress:''};
+function openCourse(name){
+ document.getElementById('m-kicker').textContent='Premium Course · Locked';
+ document.getElementById('m-title').textContent='🔒 '+name;
+ const row=(label,val)=>'<div class="pay-method"><b>'+label+'</b><code>'+(val||'Contact on Telegram to get payment details')+'</code></div>';
+ let h='<p>Payment is required to access this course. Pay with any method below — crypto amounts are converted at the live BTC/USDT rate at payment time.</p>';
+ h+=row('🟡 Binance Pay ID',PAYMENT.binancePayId);
+ h+=row('💵 USDT ('+PAYMENT.usdtNetwork+')',PAYMENT.usdtAddress);
+ h+=row('₿ BTC Address',PAYMENT.btcAddress);
+ h+='<p>After payment, send the screenshot with your email on Telegram. Access will be activated on your email subscription. Streaming only — downloads are disabled.</p>';
+ h+='<a class="btn btn-primary" href="https://t.me/luffyempire77" target="_blank" rel="noopener">Send Payment Proof on Telegram</a>';
+ document.getElementById('m-body').innerHTML=h;
+ bg.classList.add('open');}
 
 </script>
 </body>
