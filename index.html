@@ -272,32 +272,52 @@ section[style]{background:rgba(10,15,38,.55)!important}
 <div class="sec-head reveal"><span class="kicker">Courses</span><h2>Learn with me</h2>
 <p>Premium courses with step-by-step labs. Every course is locked — access is activated on your email after payment. Streaming only, no downloads.</p></div>
 <style>
-.course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
 @media(max-width:900px){.course-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.course-grid{grid-template-columns:1fr}}
-.locked-course{position:relative;overflow:hidden;text-align:left}
+.locked-course{position:relative;overflow:hidden;text-align:left;display:flex;flex-direction:column;height:100%}
 .locked-course .lock{position:absolute;top:18px;right:18px;font-size:1.5rem;filter:drop-shadow(0 0 10px rgba(251,44,93,.8))}
 .locked-course .lvl{color:#fb2c5d;font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:.72rem}
-.locked-course h3{margin:8px 0 10px;font-size:1.35rem}
+.locked-course h3{margin:8px 34px 10px 0;font-size:1.35rem;min-height:2.6em}
 .locked-course p{color:var(--muted);margin-bottom:16px}
-.locked-course .price{font-weight:800;color:#f2b33d;margin-bottom:18px}
+.course-stats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.course-stats span{padding:7px 12px;border-radius:999px;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.4);color:#7dd3fc;font-weight:800;font-size:.82rem}
+.course-stats span:nth-child(2){background:rgba(251,44,93,.12);border-color:rgba(251,44,93,.45);color:#fda4af}
+.course-stats span:nth-child(3){background:rgba(242,179,61,.12);border-color:rgba(242,179,61,.45);color:#f2b33d}
+.locked-course .price{font-weight:800;color:#f2b33d;margin:auto 0 16px}
+.course-actions{display:grid;gap:10px}
+.course-actions .btn{text-align:center;width:100%}
+.btn-weeks{background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.55);color:#7dd3fc;cursor:pointer;font:inherit}
+.btn-weeks:hover{background:rgba(56,189,248,.22);color:#fff}
+.week-block{border:1px solid rgba(96,140,255,.35);border-radius:14px;padding:16px 18px;margin-bottom:14px;background:rgba(255,255,255,.03)}
+.week-block h4{margin:0 0 10px;color:#7dd3fc;font-size:1.05rem}
+.week-block ul{margin:0 0 0 18px}
+.week-block li{margin-bottom:8px}
+.week-block li b{color:#fff}
+.week-block li span{color:var(--muted);display:block;font-size:.92rem}
 .pay-method{border:1px solid rgba(96,140,255,.4);border-radius:12px;padding:14px 16px;margin-bottom:12px;background:rgba(255,255,255,.03)}
 .pay-method b{color:#fff}
 .pay-method code{display:block;margin-top:6px;color:#7dd3fc;word-break:break-all;font-size:.85rem}
 </style>
 <div class="course-grid">
 <div class="card locked-course reveal"><span class="lock">🔒</span><span class="lvl">Networking</span>
-<h3>CCNA Complete Course</h3><p>Basic to advance with practical labs: networking fundamentals, subnetting, VLANs, routing, DHCP/DNS/NAT/ACL and full Packet Tracer labs. Week 1–4 available now (12 classes, 22+ hours): Networking Fundamentals & OSI Model, TCP vs UDP & Port Numbers, MAC/IP Addressing & Subnet Mask, Binary Conversion & Routing Table, Server Hardware & EVE-NG Lab Setup, EVE-NG Cisco IOS Images & Topology, Routing Protocols & CLI Modes, RIP Routing Lab, OSPF Areas & Routing Algorithms, Route Redistribution Lab, Switching Lab with VLANs & SVI — new classes are uploaded regularly.</p>
+<h3>CCNA Complete Course</h3><p>Basic to advance networking with practical EVE-NG labs — new classes uploaded regularly.</p>
+<div class="course-stats"><span>📅 Week 1–4</span><span>🎬 12 Classes</span><span>⏱️ 22+ Hours</span></div>
 <div class="price">$50 <span class="pkr-rate" data-usd="50"></span></div>
-<button class="btn btn-primary" onclick="openCourse('CCNA Complete Course — $50')">🔐 Enroll Now</button></div>
+<div class="course-actions"><button class="btn btn-weeks" onclick="openCourseWeeks('ccna')">📚 View Week-wise Classes</button>
+<button class="btn btn-primary" onclick="openCourse('CCNA Complete Course — $50')">🔐 Enroll Now</button></div></div>
 <div class="card locked-course reveal"><span class="lock">🔒</span><span class="lvl">Cybersecurity</span>
-<h3>CEH Ethical Hacking Course</h3><p>Footprinting, scanning, vulnerability analysis, web security and defensive techniques — practical labs, legal and safe.</p>
+<h3>CEH Ethical Hacking Course</h3><p>Ethical hacking with practical labs — legal, safe and defensive techniques.</p>
+<div class="course-stats"><span>🛡️ Practical Labs</span><span>⚖️ Legal &amp; Safe</span></div>
 <div class="price">Premium · Price on request</div>
-<button class="btn btn-primary" onclick="openCourse('CEH Ethical Hacking Course')">🔐 Enroll Now</button></div>
+<div class="course-actions"><button class="btn btn-weeks" onclick="openCourseWeeks('ceh')">📚 View Course Topics</button>
+<button class="btn btn-primary" onclick="openCourse('CEH Ethical Hacking Course')">🔐 Enroll Now</button></div></div>
 <div class="card locked-course reveal"><span class="lock">🔒</span><span class="lvl">Blue Team</span>
-<h3>SOC Analyst Course</h3><p>SIEM, threat detection, incident response and blue team operations — from basics to SOC analyst job readiness.</p>
+<h3>SOC Analyst Course</h3><p>Blue team operations — from basics to SOC analyst job readiness.</p>
+<div class="course-stats"><span>🔍 SIEM</span><span>🚨 Threat Detection</span></div>
 <div class="price">Premium · Price on request</div>
-<button class="btn btn-primary" onclick="openCourse('SOC Analyst Course')">🔐 Enroll Now</button></div>
+<div class="course-actions"><button class="btn btn-weeks" onclick="openCourseWeeks('soc')">📚 View Course Topics</button>
+<button class="btn btn-primary" onclick="openCourse('SOC Analyst Course')">🔐 Enroll Now</button></div></div>
 </div>
 <div class="card reveal" style="margin-top:22px;text-align:center">
 <h3>💳 How access works</h3>
@@ -423,6 +443,52 @@ bg.onclick=e=>{if(e.target===bg)bg.classList.remove('open')};
 addEventListener('keydown',e=>{if(e.key==='Escape')bg.classList.remove('open')});
 const PAYMENT={easypaisa:'',jazzcash:'',binancePayId:'',usdtAddress:'',usdtNetwork:'TRC20 / BEP20',btcAddress:''};
 fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json()).then(d=>{const pkr=d&&d.rates&&d.rates.PKR;if(!pkr)return;document.querySelectorAll('.pkr-rate').forEach(el=>{const usd=parseFloat(el.dataset.usd);el.textContent='≈ Rs. '+Math.round(usd*pkr).toLocaleString('en-PK')+' (live rate)';});}).catch(()=>{});
+const COURSE_WEEKS={
+ccna:{title:'CCNA Complete Course',kicker:'Week-wise Classes · Week 1–4 · 12 Classes · 22+ Hours',weeks:[
+['Week 1',[
+['Class 1 — Introduction','Course introduction, career opportunities and topics preview.'],
+['Class 2 — Course Explanation','Networking fundamentals, Ethernet cables Cat5–Cat8, straight vs crossover cable, OSI model 7 layers.']]],
+['Week 2',[
+['Class 1 — TCP vs UDP, Protocols and Port Numbers','TCP vs UDP, 3-way handshake, HTTP/HTTPS, SSH, DNS, DHCP and important port numbers.'],
+['Class 2 — MAC and IP Addressing, APIPA and Subnet Mask','MAC address, IPv4 vs IPv6, IP classes, APIPA, subnet mask and VMware adapters lab.'],
+['Class 3 — Binary Conversion, Network ID and Routing Table','Binary conversion, Network ID calculation, routing table and EVE-NG introduction.'],
+['Class 4 — Server Hardware and EVE-NG Lab Setup','Server hardware, virtualization specs, VMware Workstation and EVE-NG setup lab.']]],
+['Week 3',[
+['Class 1 — EVE-NG Cisco IOS Images and Lab Topology Setup','Cisco IOS images, EVE-NG router nodes, lab topology and PuTTY console access.'],
+['Class 2 — Routing Protocols, Router Ports and CLI Modes Lab','RIP, OSPF, EIGRP, BGP, router ports and Cisco CLI modes lab.'],
+['Class 3 — RIP Routing Lab and Route Verification','Two-network RIP lab, show ip route and routing table verification.']]],
+['Week 4',[
+['Class 1 — OSPF Areas and Routing Algorithms','OSPF Area 0/1/2 design, RIP Bellman-Ford, OSPF SPF and EIGRP DUAL compared.'],
+['Class 2 — Route Redistribution Lab and VLAN Introduction','EVE-NG redistribution lab, route verification, Ethernet speeds and VLAN introduction.'],
+['Class 3 — Switching Lab, VLANs and SVI Configuration','Core/distribution/access switching lab, VLANs and SVI configuration.']]]
+]},
+ceh:{title:'CEH Ethical Hacking Course',kicker:'Course Topics · Practical Labs · Legal & Safe',weeks:[
+['What you will learn',[
+['Footprinting & Reconnaissance','Gathering information about a target legally and systematically.'],
+['Scanning Networks','Finding live hosts, open ports and services.'],
+['Vulnerability Analysis','Identifying and ranking security weaknesses.'],
+['Web Security','Common web attacks and how to defend against them.'],
+['Defensive Techniques','Hardening systems and websites against real attacks.']]]
+]},
+soc:{title:'SOC Analyst Course',kicker:'Course Topics · Blue Team · Job Readiness',weeks:[
+['What you will learn',[
+['SIEM','Log collection, correlation and alert investigation.'],
+['Threat Detection','Spotting malicious activity before damage is done.'],
+['Incident Response','Contain, eradicate, recover and learn.'],
+['Blue Team Operations','Day-to-day SOC workflows and analyst skills.']]]
+]}
+};
+function openCourseWeeks(key){const c=COURSE_WEEKS[key];if(!c)return;
+ document.getElementById('m-kicker').textContent=c.kicker;
+ document.getElementById('m-title').textContent='📚 '+c.title;
+ let h='';
+ for(const [week,classes] of c.weeks){
+  h+='<div class="week-block"><h4>'+week+'</h4><ul>';
+  for(const [name,topic] of classes)h+='<li><b>'+name+'</b><span>'+topic+'</span></li>';
+  h+='</ul></div>';}
+ h+='<p>Full access is activated on your email after payment. Streaming only — downloads are disabled.</p>';
+ document.getElementById('m-body').innerHTML=h;
+ bg.classList.add('open');}
 function openCourse(name){
  document.getElementById('m-kicker').textContent='Premium Course · Locked';
  document.getElementById('m-title').textContent='🔒 '+name;
