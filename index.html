@@ -180,12 +180,87 @@ section[style]{background:rgba(10,15,38,.55)!important}
 .sev{font-weight:800;padding:2px 10px;border-radius:99px;font-size:.8rem}
 .sev-critical,.sev-high{background:#e11d48;color:#fff}.sev-medium{background:#f59e0b;color:#111}.sev-low{background:#38bdf8;color:#04222a}
 </style>
+<style>
+/* ===== Responsive perfection pass (2026-12-30): phone / iPad / tablet / desktop =====
+   Every box stays in place at every width: no horizontal overflow, no text
+   spilling from one box into another, borders/tables/cards exactly aligned. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:hidden}
+img,svg,video,canvas{max-width:100%}
+img{height:auto}
+p,li,a,span,b,h1,h2,h3,h4,code,td,th{overflow-wrap:break-word}
+a,code,.finding,.portal-msg,.term{overflow-wrap:anywhere}
+section[id],div[id]{scroll-margin-top:84px}
+.wrap{width:100%}
+.card,.jcard,.finding,.week-block,.pay-method{min-width:0}
+.grid3>*,.grid2>*,.about-grid>*,.project>*,.course-grid>*,.portal-grid>*{min-width:0}
+.btn{max-width:100%;text-align:center;white-space:normal;overflow-wrap:break-word}
+.portal-grid{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.portal-form input,.portal-form textarea,.portal-form select{width:100%;min-width:0;font-size:16px}
+.portal-inline input{flex:1 1 220px;min-width:min(240px,100%)}
+.portal-inline .btn{flex:0 1 auto}
+.facts li{flex-wrap:wrap}
+.facts b{min-width:0;text-align:right}
+.term{overflow-wrap:anywhere}
+table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+pre{max-width:100%;overflow-x:auto}
+/* nav: full links on desktop, compact on small laptop, hamburger on tablet/phone */
+.nav-toggle{display:none;background:rgba(56,189,248,.1);border:1px solid var(--line);color:var(--text);
+  width:46px;height:46px;border-radius:12px;font-size:1.35rem;line-height:1;cursor:pointer;flex:0 0 auto}
+.nav-toggle:hover{border-color:var(--accent2)}
+.logo{white-space:nowrap}
+@media(max-width:1180px){.navlinks{gap:17px}.navlinks a{font-size:.88rem}}
+@media(max-width:1024px){
+  .nav-toggle{display:grid;place-items:center}
+  .navlinks{display:none;position:absolute;top:66px;left:0;right:0;flex-direction:column;gap:0;
+    background:rgba(7,10,24,.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);
+    padding:8px 22px 16px;max-height:calc(100dvh - 66px);overflow-y:auto}
+  .navlinks.open{display:flex}
+  .navlinks a{padding:13px 4px;font-size:1rem;border-bottom:1px dashed rgba(96,140,255,.18)}
+  .navlinks a:last-child{border-bottom:none}
+}
+@media(max-width:900px){
+  section{padding:64px 0}
+  .hero{padding:138px 0 72px}
+}
+@media(max-width:640px){
+  .wrap{padding:0 16px}
+  section{padding:52px 0}
+  .hero{padding:118px 0 56px}
+  .hero h1{font-size:clamp(2.05rem,10.5vw,2.6rem)}
+  .sec-head h2{font-size:clamp(1.55rem,7vw,2rem)}
+  .sec-head{margin-bottom:30px}
+  .card{padding:22px 18px}
+  .jcard{padding:20px 18px 20px 20px}
+  .btn{padding:13px 20px}
+  .cta .btn{flex:1 1 100%}
+  .course-actions .btn{flex:none}
+  .eyebrow{letter-spacing:1px;font-size:.74rem;text-align:center}
+  .badge{font-size:.84rem;padding:7px 13px}
+  .term{padding:14px 15px;font-size:.84rem}
+  .modal-bg{padding:12px}
+  .modal{padding:24px 18px;max-height:92dvh;border-radius:16px}
+  .modal h3{font-size:1.35rem}
+  .soc{width:56px;height:56px;border-radius:16px}
+  .socials{gap:12px}
+  .locked-course h3{min-height:0}
+  .facts li{font-size:.92rem}
+  .portal-inline{flex-direction:column}
+  .portal-inline .btn{width:100%}
+}
+@media(max-width:380px){
+  .logo{font-size:1.08rem}
+  .badge{font-size:.8rem}
+  .soc{width:52px;height:52px}
+}
+</style>
 </head>
 <body>
 <canvas id="particles"></canvas>
 <header><div class="wrap"><nav>
 <a class="logo" href="#top">Zohaib<span>.</span>Anwar</a>
-<div class="navlinks">
+<button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks">☰</button>
+<div class="navlinks" id="navlinks">
 <a href="#about">About</a><a href="#services">Services</a><a href="#skills">Skills</a><a href="#journey">Education</a><a href="#project">Project</a><a href="#courses">Courses</a><a href="#portal">Student Portal</a><a href="#scan">Free Scan</a><a href="#contact">Contact</a>
 </div>
 </nav></div></header>
@@ -271,11 +346,11 @@ section[style]{background:rgba(10,15,38,.55)!important}
 <div class="project">
 <div class="reveal">
 <p>A free, open-source <b style="color:var(--text)">defensive security tool</b> that scans website files and hunts hidden <b style="color:var(--text)">web shells</b> and malicious code across PHP, ASP/JSP, Node.js, Python and PowerShell — the backdoors attackers leave behind after a hack.</p>
-<p>Now at <b style="color:var(--text)">v5.7.0</b> — Windows installer available — with PDF reports, Ruby/Go rules, Urdu GUI, signature database with verified auto-update, quarantine/restore, scheduled scans + Telegram alerts, Ctrl+K command palette, drag &amp; drop scanning, themes, auto-update check, portable zip, WordPress checksum comparison, AST + taint analysis, YARA rules, integrity monitoring, deobfuscation, remediation guide, frontend URL scan + deep JavaScript analysis (backend + frontend security), and 190 passing tests. Desktop app for Windows plus CLI for servers/CI, with PDF / HTML / JSON / TXT / SARIF reports.</p>
-<div class="tags" style="margin-bottom:24px"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">Static Analysis</span><span class="tag">v5.7.0</span><span class="tag">190 Tests</span><span class="tag">YARA + Taint Analysis</span><span class="tag">Open Source · MIT</span></div>
+<p>Now at <b style="color:var(--text)">v5.7.1</b> — Windows installer available — with PDF reports, Ruby/Go rules, Urdu GUI, signature database with verified auto-update, quarantine/restore, scheduled scans + Telegram alerts, Ctrl+K command palette, drag &amp; drop scanning, themes, auto-update check, portable zip, WordPress checksum comparison, AST + taint analysis, YARA rules, integrity monitoring, deobfuscation, remediation guide, frontend URL scan + deep JavaScript analysis (backend + frontend security), and 197 passing tests. Desktop app for Windows plus CLI for servers/CI, with PDF / HTML / JSON / TXT / SARIF reports.</p>
+<div class="tags" style="margin-bottom:24px"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">Static Analysis</span><span class="tag">v5.7.1</span><span class="tag">197 Tests</span><span class="tag">YARA + Taint Analysis</span><span class="tag">Open Source · MIT</span></div>
 <div class="cta">
 <a class="btn btn-primary" href="https://zohaibanwar77.github.io/ShellHunt-Pro/" target="_blank" rel="noopener">Visit ShellHunt-Pro</a>
-<a class="btn btn-ghost" href="https://github.com/zohaibanwar77/ShellHunt-Pro/releases/tag/v5.7.0" target="_blank" rel="noopener">⬇ Download v5.7.0</a>
+<a class="btn btn-ghost" href="https://github.com/zohaibanwar77/ShellHunt-Pro/releases/tag/v5.7.1" target="_blank" rel="noopener">⬇ Download v5.7.1</a>
 <a class="btn btn-ghost" href="https://github.com/zohaibanwar77/ShellHunt-Pro" target="_blank" rel="noopener">View on GitHub</a>
 </div>
 </div>
@@ -426,6 +501,14 @@ section[style]{background:rgba(10,15,38,.55)!important}
 <footer><div class="wrap">© <span id="yr"></span> Zohaib Anwar · Network Engineer &amp; Cybersecurity Professional · Pakistan</div></footer>
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
+/* responsive hamburger menu (tablet/phone) */
+(function(){var t=document.getElementById('nav-toggle'),n=document.getElementById('navlinks');if(!t||!n)return;
+function close(){n.classList.remove('open');t.setAttribute('aria-expanded','false');t.textContent='☰';t.setAttribute('aria-label','Open menu')}
+t.addEventListener('click',function(){var open=n.classList.toggle('open');
+ t.setAttribute('aria-expanded',open?'true':'false');t.textContent=open?'✕':'☰';
+ t.setAttribute('aria-label',open?'Close menu':'Open menu')});
+n.addEventListener('click',function(e){if(e.target.tagName==='A')close()});
+addEventListener('resize',function(){if(innerWidth>1024)close()});})();
 /* scroll-slide-vibe */
 (function(){var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;var els=[].slice.call(document.querySelectorAll('.reveal'));
 els.forEach(function(el,i){var sib=[].slice.call(el.parentNode.children).filter(function(c){return c.classList&&c.classList.contains('reveal')});var idx=sib.indexOf(el);
@@ -472,7 +555,7 @@ const DETAILS={
 'Cybersecurity':['Service','Defensive security with an attacker\u2019s mindset — CEH certified, focused on finding weaknesses first and fixing them properly.',['Vulnerability assessment','Ethical hacking & penetration testing basics','Web shell and malware detection','Security hardening for systems and websites']],
 'Windows & Linux Administration':['Service','Installing, configuring, hardening and maintaining Windows and Linux systems so they stay fast, updated and secure.',['Windows & Windows Server administration','Linux system administration','User, service and update management','System hardening and troubleshooting']],
 'IT Support':['Service','Practical, patient IT support — diagnosing hardware, software and network problems and getting people back to work fast.',['Hardware & software troubleshooting','Network connectivity issues','System setup and maintenance','End-user support']],
-'Security Tooling':['Service','Building defensive tools other people can actually use — like ShellHunt-Pro, my free open-source web-shell scanner.',['ShellHunt-Pro v5.7.0 — multi-language web shell detection','AST + taint analysis, YARA rules, integrity monitoring','Deobfuscation, entropy & correlation scoring','Remediation guide + HTML / JSON / SARIF reporting','WordPress checksum check, allowlist manager, decoded SHA-256 reporting','190 tests · Windows desktop + CLI + CI']],
+'Security Tooling':['Service','Building defensive tools other people can actually use — like ShellHunt-Pro, my free open-source web-shell scanner.',['ShellHunt-Pro v5.7.1 — multi-language web shell detection','AST + taint analysis, YARA rules, integrity monitoring','Deobfuscation, entropy & correlation scoring','Remediation guide + HTML / JSON / SARIF reporting','WordPress checksum check, allowlist manager, decoded SHA-256 reporting','197 tests · Windows desktop + CLI + CI']],
 'Security Awareness':['Service','Sharing practical security knowledge so teams and website owners can protect themselves with simple, strong habits.',['Security tips on LinkedIn','Website protection guidance','Safe habits for teams','Upcoming courses in networking & security']],
 'Ethical Hacking':['Skill','Understanding how attackers break in — legally and ethically — so defenses can be built where they matter. CEH certified.',[]],
 'Penetration Testing':['Skill','Simulating real attacks on systems and networks to find exploitable weaknesses before criminals do.',[]],
