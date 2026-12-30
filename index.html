@@ -165,13 +165,28 @@ section[style]{background:rgba(10,15,38,.55)!important}
 .jhead .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(56,189,248,.13);border:1px solid rgba(56,189,248,.4)}
 .jhead h3{font-size:1.25rem}
 </style>
+
+<style>
+.portal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.portal-form{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.portal-inline{flex-direction:row;flex-wrap:wrap}.portal-inline input{flex:1;min-width:240px}
+.portal-form input,.portal-form textarea,.portal-form select{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--text);font:inherit}
+.portal-form input:focus,.portal-form textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+.portal-note{color:var(--muted);font-size:.92rem;margin-top:12px}.portal-note a{color:var(--accent);font-weight:700}
+.portal-msg{margin-top:12px;font-weight:600;color:var(--accent)}
+.progress-bar{height:12px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin:8px 0}
+.progress-bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#e11d48);border-radius:99px}
+.finding{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:12px;background:rgba(255,255,255,.03)}
+.sev{font-weight:800;padding:2px 10px;border-radius:99px;font-size:.8rem}
+.sev-critical,.sev-high{background:#e11d48;color:#fff}.sev-medium{background:#f59e0b;color:#111}.sev-low{background:#38bdf8;color:#04222a}
+</style>
 </head>
 <body>
 <canvas id="particles"></canvas>
 <header><div class="wrap"><nav>
 <a class="logo" href="#top">Zohaib<span>.</span>Anwar</a>
 <div class="navlinks">
-<a href="#about">About</a><a href="#services">Services</a><a href="#skills">Skills</a><a href="#journey">Education</a><a href="#project">Project</a><a href="#courses">Courses</a><a href="#contact">Contact</a>
+<a href="#about">About</a><a href="#services">Services</a><a href="#skills">Skills</a><a href="#journey">Education</a><a href="#project">Project</a><a href="#courses">Courses</a><a href="#portal">Student Portal</a><a href="#scan">Free Scan</a><a href="#contact">Contact</a>
 </div>
 </nav></div></header>
 
@@ -256,11 +271,11 @@ section[style]{background:rgba(10,15,38,.55)!important}
 <div class="project">
 <div class="reveal">
 <p>A free, open-source <b style="color:var(--text)">defensive security tool</b> that scans website files and hunts hidden <b style="color:var(--text)">web shells</b> and malicious code across PHP, ASP/JSP, Node.js, Python and PowerShell — the backdoors attackers leave behind after a hack.</p>
-<p>Now at <b style="color:var(--text)">v5.5.0</b> — Windows installer available — with PDF reports, Ruby/Go rules, Urdu GUI, signature database with verified auto-update, quarantine/restore, scheduled scans + Telegram alerts, Ctrl+K command palette, drag &amp; drop scanning, themes, auto-update check, portable zip, WordPress checksum comparison, AST + taint analysis, YARA rules, integrity monitoring, deobfuscation, remediation guide, and 155 passing tests. Desktop app for Windows plus CLI for servers/CI, with PDF / HTML / JSON / TXT / SARIF reports.</p>
-<div class="tags" style="margin-bottom:24px"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">Static Analysis</span><span class="tag">v5.5.0</span><span class="tag">155 Tests</span><span class="tag">YARA + Taint Analysis</span><span class="tag">Open Source · MIT</span></div>
+<p>Now at <b style="color:var(--text)">v5.7.0</b> — Windows installer available — with PDF reports, Ruby/Go rules, Urdu GUI, signature database with verified auto-update, quarantine/restore, scheduled scans + Telegram alerts, Ctrl+K command palette, drag &amp; drop scanning, themes, auto-update check, portable zip, WordPress checksum comparison, AST + taint analysis, YARA rules, integrity monitoring, deobfuscation, remediation guide, frontend URL scan + deep JavaScript analysis (backend + frontend security), and 190 passing tests. Desktop app for Windows plus CLI for servers/CI, with PDF / HTML / JSON / TXT / SARIF reports.</p>
+<div class="tags" style="margin-bottom:24px"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">Static Analysis</span><span class="tag">v5.7.0</span><span class="tag">190 Tests</span><span class="tag">YARA + Taint Analysis</span><span class="tag">Open Source · MIT</span></div>
 <div class="cta">
 <a class="btn btn-primary" href="https://zohaibanwar77.github.io/ShellHunt-Pro/" target="_blank" rel="noopener">Visit ShellHunt-Pro</a>
-<a class="btn btn-ghost" href="https://github.com/zohaibanwar77/ShellHunt-Pro/releases/tag/v5.5.0" target="_blank" rel="noopener">⬇ Download v5.5.0</a>
+<a class="btn btn-ghost" href="https://github.com/zohaibanwar77/ShellHunt-Pro/releases/tag/v5.7.0" target="_blank" rel="noopener">⬇ Download v5.7.0</a>
 <a class="btn btn-ghost" href="https://github.com/zohaibanwar77/ShellHunt-Pro" target="_blank" rel="noopener">View on GitHub</a>
 </div>
 </div>
@@ -325,6 +340,69 @@ section[style]{background:rgba(10,15,38,.55)!important}
 <div class="cta" style="justify-content:center">
 <a class="btn btn-primary" href="https://t.me/ethicalhackingnetworkinghub" target="_blank" rel="noopener">Join Telegram Channel</a>
 <a class="btn btn-ghost" href="https://whatsapp.com/channel/0029VbEXpgODTkJww0M76i2w" target="_blank" rel="noopener">WhatsApp Channel</a></div>
+</div></div></section>
+
+
+<section id="portal"><div class="wrap">
+<div class="sec-head reveal"><span class="kicker">Student Portal</span><h2>Your VIP learning dashboard</h2>
+<p>Login to track your course progress, unlock classes after enrollment approval, and earn your certificate.</p></div>
+<div class="portal-grid">
+<div class="card reveal"><h3>🎓 Student Login</h3>
+<form id="login-form" class="portal-form">
+<input type="email" id="login-email" placeholder="Your email" required>
+<input type="password" id="login-password" placeholder="Password" required>
+<button class="btn btn-primary" type="submit">Login to Dashboard</button></form>
+<p class="portal-note">New student? <a href="#" id="show-signup">Create free account</a></p>
+<form id="signup-form" class="portal-form" style="display:none">
+<input type="text" id="signup-name" placeholder="Full name" required>
+<input type="email" id="signup-email" placeholder="Your email" required>
+<input type="password" id="signup-password" placeholder="Password (8+ characters)" required minlength="8">
+<button class="btn btn-primary" type="submit">Create Account</button></form>
+<p class="portal-msg" id="auth-msg"></p></div>
+<div class="card reveal"><h3>📊 My Dashboard</h3>
+<div id="dashboard"><p style="color:var(--muted)">Login to see your enrolled courses, class progress and certificate status.</p></div>
+<button class="btn btn-ghost" id="enroll-ccna" type="button">Request CCNA Course Access — $50</button>
+<p class="portal-note">Payment details are shared in DM only on Telegram @luffyempire77. Access unlocks after payment verification.</p></div>
+</div></div></section>
+
+<section id="scan" style="background:var(--bg2)"><div class="wrap">
+<div class="sec-head reveal"><span class="kicker">ShellHunt-Pro Live Demo</span><h2>Free frontend security scan</h2>
+<p>Enter any website URL and get an instant frontend security report — security headers, TLS, redirects, cookies and suspicious scripts. Powered by ShellHunt-Pro.</p></div>
+<div class="card reveal">
+<form id="scan-form" class="portal-form portal-inline">
+<input type="text" id="scan-url" placeholder="https://yourwebsite.com" required>
+<button class="btn btn-primary" type="submit">🛡️ Scan Website</button></form>
+<div id="scan-result"><p style="color:var(--muted)">Your report will appear here with severity, evidence and fix guidance.</p></div>
+</div></div></section>
+
+<section id="reviews"><div class="wrap">
+<div class="sec-head reveal"><span class="kicker">Student Reviews</span><h2>What students say</h2></div>
+<div id="reviews-list" class="portal-grid"><div class="card reveal"><p style="color:var(--muted)">Reviews from enrolled students appear here.</p></div></div>
+<div class="card reveal" style="margin-top:22px"><h3>✍️ Write a review</h3>
+<form id="review-form" class="portal-form">
+<select id="review-rating"><option value="5">★★★★★ Excellent</option><option value="4">★★★★ Very good</option><option value="3">★★★ Good</option></select>
+<textarea id="review-body" placeholder="Your experience learning with Zohaib..." required></textarea>
+<button class="btn btn-primary" type="submit">Submit Review</button></form>
+<p class="portal-msg" id="review-msg"></p></div>
+</div></section>
+
+<section id="message" style="background:var(--bg2)"><div class="wrap">
+<div class="sec-head reveal"><span class="kicker">Send a Message</span><h2>Contact &amp; newsletter</h2></div>
+<div class="portal-grid">
+<div class="card reveal"><h3>✉️ Contact form</h3>
+<form id="contact-form" class="portal-form">
+<input type="text" id="contact-name" placeholder="Your name" required>
+<input type="email" id="contact-email" placeholder="Your email" required>
+<input type="text" id="contact-subject" placeholder="Subject">
+<textarea id="contact-body" placeholder="Your message..." required></textarea>
+<button class="btn btn-primary" type="submit">Send Message</button></form>
+<p class="portal-msg" id="contact-msg"></p></div>
+<div class="card reveal"><h3>📰 Security newsletter</h3>
+<p style="color:var(--muted)">New courses, networking tips and cybersecurity updates — straight to your inbox.</p>
+<form id="newsletter-form" class="portal-form">
+<input type="email" id="newsletter-email" placeholder="Your email" required>
+<button class="btn btn-primary" type="submit">Subscribe Free</button></form>
+<p class="portal-msg" id="newsletter-msg"></p></div>
 </div></div></section>
 
 <section id="contact" class="contact"><div class="wrap">
@@ -394,7 +472,7 @@ const DETAILS={
 'Cybersecurity':['Service','Defensive security with an attacker\u2019s mindset — CEH certified, focused on finding weaknesses first and fixing them properly.',['Vulnerability assessment','Ethical hacking & penetration testing basics','Web shell and malware detection','Security hardening for systems and websites']],
 'Windows & Linux Administration':['Service','Installing, configuring, hardening and maintaining Windows and Linux systems so they stay fast, updated and secure.',['Windows & Windows Server administration','Linux system administration','User, service and update management','System hardening and troubleshooting']],
 'IT Support':['Service','Practical, patient IT support — diagnosing hardware, software and network problems and getting people back to work fast.',['Hardware & software troubleshooting','Network connectivity issues','System setup and maintenance','End-user support']],
-'Security Tooling':['Service','Building defensive tools other people can actually use — like ShellHunt-Pro, my free open-source web-shell scanner.',['ShellHunt-Pro v5.5.0 — multi-language web shell detection','AST + taint analysis, YARA rules, integrity monitoring','Deobfuscation, entropy & correlation scoring','Remediation guide + HTML / JSON / SARIF reporting','WordPress checksum check, allowlist manager, decoded SHA-256 reporting','155 tests · Windows desktop + CLI + CI']],
+'Security Tooling':['Service','Building defensive tools other people can actually use — like ShellHunt-Pro, my free open-source web-shell scanner.',['ShellHunt-Pro v5.7.0 — multi-language web shell detection','AST + taint analysis, YARA rules, integrity monitoring','Deobfuscation, entropy & correlation scoring','Remediation guide + HTML / JSON / SARIF reporting','WordPress checksum check, allowlist manager, decoded SHA-256 reporting','190 tests · Windows desktop + CLI + CI']],
 'Security Awareness':['Service','Sharing practical security knowledge so teams and website owners can protect themselves with simple, strong habits.',['Security tips on LinkedIn','Website protection guidance','Safe habits for teams','Upcoming courses in networking & security']],
 'Ethical Hacking':['Skill','Understanding how attackers break in — legally and ethically — so defenses can be built where they matter. CEH certified.',[]],
 'Penetration Testing':['Skill','Simulating real attacks on systems and networks to find exploitable weaknesses before criminals do.',[]],
@@ -506,6 +584,84 @@ function openCourse(name){
  document.getElementById('m-body').innerHTML=h;
  bg.classList.add('open');}
 
+</script>
+
+<script>
+/* ===== Student Portal + Scan Demo (backend API) =====
+   DEPLOYMENT: replace API_BASE below with the deployed backend URL (one line). */
+const API_BASE = "https://zohaib-anwar-backend.onrender.com";
+const OFFLINE_MSG = "Student portal is launching soon. For course access right now, contact Zohaib on Telegram @luffyempire77.";
+function portalToken(){return localStorage.getItem("portal_token")||""}
+async function api(path, opts){
+  opts = opts || {}; opts.headers = Object.assign({"Content-Type":"application/json"}, opts.headers||{});
+  if(portalToken()) opts.headers["Authorization"] = "Bearer " + portalToken();
+  const r = await fetch(API_BASE + path, opts);
+  const data = await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(data.detail || "Request failed");
+  return data;
+}
+function setMsg(id, text){const el=document.getElementById(id); if(el) el.textContent=text;}
+async function loadDashboard(){
+  const box=document.getElementById("dashboard"); if(!box||!portalToken()) return;
+  try{
+    const d=await api("/api/me/dashboard");
+    if(!d.courses.length){box.innerHTML="<p>Welcome <b>"+d.user.name+"</b>. No course enrolled yet — request CCNA access below.</p>";return;}
+    box.innerHTML="<p>Welcome <b>"+d.user.name+"</b></p>"+d.courses.map(c=>
+      "<div class='finding'><b>"+c.title+"</b> — "+c.status+"<div class='progress-bar'><i style='width:"+c.percent+"%'></i></div>"+
+      c.done+"/"+c.total+" classes complete ("+c.percent+"%)"+
+      (c.percent===100?"<br><b>🏆 Certificate ready!</b>":"")+"</div>").join("");
+  }catch(e){ box.innerHTML="<p style='color:var(--muted)'>"+OFFLINE_MSG+"</p>"; }
+}
+document.getElementById("show-signup").addEventListener("click",e=>{e.preventDefault();
+  document.getElementById("signup-form").style.display="flex";});
+document.getElementById("login-form").addEventListener("submit",async e=>{e.preventDefault();
+  try{const d=await api("/api/auth/login",{method:"POST",body:JSON.stringify({
+    email:document.getElementById("login-email").value,password:document.getElementById("login-password").value})});
+    localStorage.setItem("portal_token",d.token); setMsg("auth-msg","Welcome back, "+d.user.name+"!"); loadDashboard();
+  }catch(err){ setMsg("auth-msg", err.message==="Failed to fetch"?OFFLINE_MSG:err.message); }});
+document.getElementById("signup-form").addEventListener("submit",async e=>{e.preventDefault();
+  try{const d=await api("/api/auth/signup",{method:"POST",body:JSON.stringify({
+    name:document.getElementById("signup-name").value,email:document.getElementById("signup-email").value,
+    password:document.getElementById("signup-password").value})});
+    localStorage.setItem("portal_token",d.token); setMsg("auth-msg","Account created. Welcome, "+d.user.name+"!"); loadDashboard();
+  }catch(err){ setMsg("auth-msg", err.message==="Failed to fetch"?OFFLINE_MSG:err.message); }});
+document.getElementById("enroll-ccna").addEventListener("click",async()=>{
+  if(!portalToken()){setMsg("auth-msg","Please login or create a free account first.");return;}
+  try{const d=await api("/api/courses/ccna-complete/enroll",{method:"POST"}); setMsg("auth-msg",d.message); loadDashboard();
+  }catch(err){ setMsg("auth-msg", err.message==="Failed to fetch"?OFFLINE_MSG:err.message); }});
+document.getElementById("scan-form").addEventListener("submit",async e=>{e.preventDefault();
+  const box=document.getElementById("scan-result"); box.innerHTML="<p>🛡️ Scanning... checking headers, TLS, redirects and scripts.</p>";
+  try{const d=await api("/api/scan",{method:"POST",body:JSON.stringify({url:document.getElementById("scan-url").value})});
+    const sum=d.summary||{};
+    box.innerHTML="<p><b>Report for "+d.final_url+"</b> — Critical "+(sum.critical||0)+" · High "+(sum.high||0)+
+      " · Medium "+(sum.medium||0)+" · Low "+(sum.low||0)+"</p>"+
+      (d.findings||[]).map(f=>"<div class='finding'><span class='sev sev-"+f.severity.toLowerCase()+"'>"+f.severity+"</span> <b>"+
+        f.title+"</b><br><span style='color:var(--muted)'>"+(f.why||"")+"</span><br>Fix: "+(f.fix||"")+"</div>").join("");
+  }catch(err){ box.innerHTML="<p>"+(err.message==="Failed to fetch"?"Live scan demo is launching soon. Download ShellHunt-Pro free from GitHub to scan right now.":err.message)+"</p>"; }});
+async function loadReviews(){
+  try{const rows=await api("/api/reviews"); if(!rows.length) return;
+    document.getElementById("reviews-list").innerHTML=rows.map(r=>
+      "<div class='card reveal in'><p>"+"★".repeat(r.rating)+"</p><p>"+r.body+"</p><p style='color:var(--muted)'>— "+r.name+"</p></div>").join("");
+  }catch(e){/* offline: keep placeholder */}
+}
+document.getElementById("review-form").addEventListener("submit",async e=>{e.preventDefault();
+  if(!portalToken()){setMsg("review-msg","Please login first to write a review.");return;}
+  try{const d=await api("/api/reviews",{method:"POST",body:JSON.stringify({
+    rating:+document.getElementById("review-rating").value,body:document.getElementById("review-body").value})});
+    setMsg("review-msg",d.message);
+  }catch(err){ setMsg("review-msg", err.message==="Failed to fetch"?OFFLINE_MSG:err.message); }});
+document.getElementById("contact-form").addEventListener("submit",async e=>{e.preventDefault();
+  try{const d=await api("/api/contact",{method:"POST",body:JSON.stringify({
+    name:document.getElementById("contact-name").value,email:document.getElementById("contact-email").value,
+    subject:document.getElementById("contact-subject").value,body:document.getElementById("contact-body").value})});
+    setMsg("contact-msg",d.message);
+  }catch(err){ setMsg("contact-msg", err.message==="Failed to fetch"?OFFLINE_MSG:err.message); }});
+document.getElementById("newsletter-form").addEventListener("submit",async e=>{e.preventDefault();
+  try{const d=await api("/api/newsletter",{method:"POST",body:JSON.stringify({
+    email:document.getElementById("newsletter-email").value})});
+    setMsg("newsletter-msg",d.message);
+  }catch(err){ setMsg("newsletter-msg", err.message==="Failed to fetch"?OFFLINE_MSG:err.message); }});
+loadDashboard(); loadReviews();
 </script>
 </body>
 </html>
