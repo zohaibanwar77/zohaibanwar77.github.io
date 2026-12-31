@@ -466,21 +466,37 @@ html,body{overflow-x:clip}
 <div class="sec-head reveal"><span class="kicker">Student Portal</span><h2>Your VIP learning dashboard</h2>
 <p>Login to track your course progress, unlock classes after enrollment approval, and earn your certificate.</p></div>
 <div class="portal-grid">
-<div class="card reveal"><h3>🎓 Student Login</h3>
+<div class="card reveal"><h3>🎓 Student Account</h3>
 <form id="login-form" class="portal-form">
-<input type="email" id="login-email" placeholder="Your email" required>
-<input type="password" id="login-password" placeholder="Password" required>
+<input type="email" id="login-email" placeholder="Your email" required autocomplete="email">
+<input type="password" id="login-password" placeholder="Password" required autocomplete="current-password">
 <button class="btn btn-primary" type="submit">Login to Dashboard</button></form>
-<p class="portal-note">New student? <a href="#" id="show-signup">Create free account</a></p>
+<p class="portal-note">New student? <a href="#" id="show-signup">Create free account</a> · <a href="#" id="show-forgot">Forgot password?</a></p>
 <form id="signup-form" class="portal-form" style="display:none">
-<input type="text" id="signup-name" placeholder="Full name" required>
-<input type="email" id="signup-email" placeholder="Your email" required>
-<input type="password" id="signup-password" placeholder="Password (8+ characters)" required minlength="8">
-<button class="btn btn-primary" type="submit">Create Account</button></form>
+<input type="text" id="signup-name" placeholder="Full name" required autocomplete="name">
+<input type="email" id="signup-email" placeholder="Your email" required autocomplete="email">
+<input type="password" id="signup-password" placeholder="Password (8+ characters)" required minlength="8" autocomplete="new-password">
+<button class="btn btn-primary" type="submit">Create Account — Send Verification Code</button></form>
+<form id="verify-form" class="portal-form" style="display:none">
+<p class="portal-note">📧 We emailed a 6-digit verification code. Enter it within 15 minutes to activate your account.</p>
+<input type="email" id="verify-email" placeholder="Your email" required>
+<input type="text" id="verify-code" placeholder="6-digit code" required maxlength="6" inputmode="numeric" autocomplete="one-time-code">
+<button class="btn btn-primary" type="submit">Verify Email &amp; Activate</button>
+<button class="btn btn-ghost" type="button" id="resend-code">Resend code</button></form>
+<form id="forgot-form" class="portal-form" style="display:none">
+<p class="portal-note">Enter your email — we will send a password reset code.</p>
+<input type="email" id="forgot-email" placeholder="Your email" required>
+<button class="btn btn-primary" type="submit">Send Reset Code</button></form>
+<form id="reset-form" class="portal-form" style="display:none">
+<input type="email" id="reset-email" placeholder="Your email" required>
+<input type="text" id="reset-code" placeholder="6-digit reset code" required maxlength="6" inputmode="numeric">
+<input type="password" id="reset-password" placeholder="New password (8+ characters)" required minlength="8" autocomplete="new-password">
+<button class="btn btn-primary" type="submit">Set New Password</button></form>
 <p class="portal-msg" id="auth-msg"></p></div>
-<div class="card reveal"><h3>📊 My Dashboard</h3>
-<div id="dashboard"><p style="color:var(--muted)">Login to see your enrolled courses, class progress and certificate status.</p></div>
+<div class="card reveal"><h3>📊 My Student Profile</h3>
+<div id="dashboard"><p style="color:var(--muted)">Login to see your profile, enrolled courses, class progress and certificate status.</p></div>
 <button class="btn btn-ghost" id="enroll-ccna" type="button">Request CCNA Course Access — $50</button>
+<button class="btn btn-ghost" id="logout-btn" type="button" style="display:none">Logout</button>
 <p class="portal-note">Payment details are shared in DM only on Telegram @luffyempire77. Access unlocks after payment verification.</p></div>
 </div></div></section>
 
@@ -732,15 +748,26 @@ async function loadDashboard(){
   const box=document.getElementById("dashboard"); if(!box||!portalToken()) return;
   try{
     const d=await api("/api/me/dashboard");
-    if(!d.courses.length){box.innerHTML="<p>Welcome <b>"+d.user.name+"</b>. No course enrolled yet — request CCNA access below.</p>";return;}
-    box.innerHTML="<p>Welcome <b>"+d.user.name+"</b></p>"+d.courses.map(c=>
+    document.getElementById("logout-btn").style.display="inline-block";
+    const initials=d.user.name.split(" ").map(w=>w[0]).slice(0,2).join("").toUpperCase();
+    const since=d.user.member_since?new Date(d.user.member_since*1000).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):"";
+    let profile="<div class='finding' style='display:flex;gap:14px;align-items:center'><div style='width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#fb2c5d);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#fff;flex:none'>"+escHtml(initials)+"</div><div><b style='font-size:19px'>"+escHtml(d.user.name)+"</b> "+(d.user.verified?"<span class='sev sev-low'>✓ Email verified</span>":"")+"<br><span style='color:var(--muted)'>"+escHtml(d.user.email)+(since?" · Member since "+since:"")+"</span></div></div>";
+    if(!d.courses.length){box.innerHTML=profile+"<div class='finding'><b>📚 My Courses</b><p style='color:var(--muted)'>No course enrolled yet — request CCNA access below. Free courses are coming soon and will appear here automatically.</p></div>";return;}
+    box.innerHTML=profile+"<b>📚 My Courses</b>"+d.courses.map(c=>
       "<div class='finding'><b>"+c.title+"</b> — "+c.status+"<div class='progress-bar'><i style='width:"+c.percent+"%'></i></div>"+
       c.done+"/"+c.total+" classes complete ("+c.percent+"%)"+
       (c.percent===100?"<br><b>🏆 Certificate ready!</b>":"")+"</div>").join("");
   }catch(e){ box.innerHTML="<p style='color:var(--muted)'>"+OFFLINE_MSG+"</p>"; }
 }
-document.getElementById("show-signup").addEventListener("click",e=>{e.preventDefault();
-  document.getElementById("signup-form").style.display="flex";});
+function showForm(id){["login-form","signup-form","verify-form","forgot-form","reset-form"].forEach(f=>{
+  document.getElementById(f).style.display=(f===id?"flex":"none");});}
+document.getElementById("show-signup").addEventListener("click",e=>{e.preventDefault();showForm("signup-form");});
+document.getElementById("show-forgot").addEventListener("click",e=>{e.preventDefault();showForm("forgot-form");});
+document.getElementById("logout-btn").addEventListener("click",()=>{
+  localStorage.removeItem("portal_token");showForm("login-form");
+  document.getElementById("logout-btn").style.display="none";
+  document.getElementById("dashboard").innerHTML="<p style='color:var(--muted)'>Logged out. Login to see your profile and courses.</p>";
+  setMsg("auth-msg","Logged out successfully.");});
 document.getElementById("login-form").addEventListener("submit",async e=>{e.preventDefault();
   try{const d=await api("/api/auth/login",{method:"POST",body:JSON.stringify({
     email:document.getElementById("login-email").value,password:document.getElementById("login-password").value})});
@@ -750,8 +777,28 @@ document.getElementById("signup-form").addEventListener("submit",async e=>{e.pre
   try{const d=await api("/api/auth/signup",{method:"POST",body:JSON.stringify({
     name:document.getElementById("signup-name").value,email:document.getElementById("signup-email").value,
     password:document.getElementById("signup-password").value})});
-    localStorage.setItem("portal_token",d.token); setMsg("auth-msg","Account created. Welcome, "+d.user.name+"!"); loadDashboard();
+    document.getElementById("verify-email").value=d.email; showForm("verify-form"); setMsg("auth-msg",d.message);
   }catch(err){ setMsg("auth-msg", err.message==="Failed to fetch"?OFFLINE_MSG:err.message); }});
+document.getElementById("verify-form").addEventListener("submit",async e=>{e.preventDefault();
+  try{const d=await api("/api/auth/verify",{method:"POST",body:JSON.stringify({
+    email:document.getElementById("verify-email").value,code:document.getElementById("verify-code").value})});
+    localStorage.setItem("portal_token",d.token); setMsg("auth-msg",d.message); showForm("login-form"); loadDashboard();
+  }catch(err){ setMsg("auth-msg",err.message); }});
+document.getElementById("resend-code").addEventListener("click",async()=>{
+  try{const d=await api("/api/auth/resend",{method:"POST",body:JSON.stringify({
+    email:document.getElementById("verify-email").value})}); setMsg("auth-msg",d.message);
+  }catch(err){ setMsg("auth-msg",err.message); }});
+document.getElementById("forgot-form").addEventListener("submit",async e=>{e.preventDefault();
+  try{const em=document.getElementById("forgot-email").value;
+    const d=await api("/api/auth/forgot",{method:"POST",body:JSON.stringify({email:em})});
+    document.getElementById("reset-email").value=em; showForm("reset-form"); setMsg("auth-msg",d.message);
+  }catch(err){ setMsg("auth-msg",err.message); }});
+document.getElementById("reset-form").addEventListener("submit",async e=>{e.preventDefault();
+  try{const d=await api("/api/auth/reset",{method:"POST",body:JSON.stringify({
+    email:document.getElementById("reset-email").value,code:document.getElementById("reset-code").value,
+    password:document.getElementById("reset-password").value})});
+    localStorage.setItem("portal_token",d.token); setMsg("auth-msg",d.message); showForm("login-form"); loadDashboard();
+  }catch(err){ setMsg("auth-msg",err.message); }});
 document.getElementById("enroll-ccna").addEventListener("click",async()=>{
   if(!portalToken()){setMsg("auth-msg","Please login or create a free account first.");return;}
   try{const d=await api("/api/courses/ccna-complete/enroll",{method:"POST"}); setMsg("auth-msg",d.message); loadDashboard();
