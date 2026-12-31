@@ -57,7 +57,7 @@ input:-webkit-autofill{-webkit-box-shadow:0 0 0 60px #0d152e inset;-webkit-text-
 .avatar{width:76px;height:76px;overflow:hidden;flex:none;border-radius:50%;background:linear-gradient(135deg,#2563eb,var(--accent2));display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:#fff;box-shadow:0 0 28px rgba(56,189,248,.35)}
 .profile-head h2{font-size:1.25rem;line-height:1.25;overflow-wrap:anywhere}
 .profile-head p{color:var(--muted);font-size:.88rem;overflow-wrap:anywhere}
-.badge{display:inline-block;padding:3px 12px;border-radius:999px;background:rgba(52,211,153,.15);color:var(--ok);border:1px solid rgba(52,211,153,.45);font-size:.78rem;font-weight:700}
+.badge{display:inline-flex;align-items:center;gap:3px;padding:1px 8px;border-radius:999px;background:rgba(52,211,153,.12);color:var(--ok);border:1px solid rgba(52,211,153,.4);font-size:.68rem;line-height:1.5;font-weight:600;letter-spacing:.01em;vertical-align:middle}
 .side-nav{display:flex;flex-direction:column;gap:8px}
 .side-nav button{display:flex;align-items:center;gap:10px;padding:13px 16px;border-radius:12px;border:1px solid transparent;background:none;color:var(--muted);font-weight:700;text-align:left;width:100%}
 .side-nav button.active{background:linear-gradient(90deg,rgba(37,99,235,.85),rgba(251,44,93,.85));color:#fff}
@@ -348,18 +348,18 @@ const rows=d.daily_activity||[],max=Math.max(1,...rows.map(r=>Math.max(r.watch_m
 document.getElementById("view-activity").innerHTML="<h2 class='page-title'>📅 Daily Activity</h2><div class='panel'><h3>Last 7 days</h3>"+
 (rows.length?rows.map(r=>"<div class='activity-row'><span class='day'>"+esc(r.day)+"</span><span class='bar'><i style='width:"+Math.round(100*Math.max(r.watch_minutes||0,(r.lessons_completed||0)*10)/max)+"%'></i></span><span class='val'>"+(r.lessons_completed||0)+" lesson(s) · "+(r.watch_minutes||0)+" min</span></div>").join("")
 :"<p>No activity yet — watch your first lesson and it will be saved here.</p>")+
-"<p style='margin-top:14px'>Har din kitni video dekhi, ye aapke account mein save hota hai.</p></div>";
+"<p style='margin-top:14px'>Your daily watch time is saved to your account.</p></div>";
 /* Profile */
 document.getElementById("view-profile").innerHTML="<h2 class='page-title'>👤 Profile &amp; Settings</h2>"+
 "<div class='panel'><h3>🖼️ Profile picture</h3><div style='display:flex;gap:18px;align-items:center;flex-wrap:wrap'>"+avatarHtml(d,96)+
-"<div style='flex:1;min-width:min(240px,100%)'><p>Apni picture lagao ya ready-made avatar choose karo.</p>"+
+"<div style='flex:1;min-width:min(240px,100%)'><p>Upload your own picture or choose a ready-made avatar.</p>"+
 "<label class='btn btn-primary' style='margin-top:10px;cursor:pointer'>📷 Upload picture<input type='file' id='avatar-file' accept='image/*' style='display:none'></label> "+
 ((d.user.avatar||d.user.avatar_style)?"<button type='button' class='btn btn-ghost' id='avatar-remove'>Remove</button>":"")+
-"<div id='avatar-preview-box'></div></div></div>"+
+"</div></div>"+
 "<p style='margin-top:16px'><b>Ready-made avatars</b></p><div class='avatar-presets'>"+
 AVATAR_PRESETS.map(pr=>"<button type='button' data-avatar-style='"+pr.id+"' class='"+(d.user.avatar_style===pr.id?"sel":"")+"' style='background:"+pr.bg+"' title='"+pr.label+"' aria-label='"+pr.label+"'>"+(pr.icon||esc(initials))+"</button>").join("")+
 "</div></div>"+
-"<div class='panel'><h3>Account</h3><p>Email: <b>"+esc(d.user.email)+"</b><br>Status: "+(d.user.verified?"✓ Email verified":"Not verified")+(since?"<br>Member since: "+since:"")+"<br><small>Certificate par yehi naam ayega jo profile mein hai.</small></p>"+
+"<div class='panel'><h3>Account</h3><p>Email: <b>"+esc(d.user.email)+"</b><br>Status: "+(d.user.verified?"✓ Email verified":"Not verified")+(since?"<br>Member since: "+since:"")+"<br><small>This is the name that will appear on your certificate.</small></p>"+
 "<form id='profile-form' style='margin-top:14px'><label>Full name<input type='text' id='profile-name' value='"+esc(d.user.name)+"' required minlength='2' maxlength='80'></label><button class='btn btn-primary' type='submit'>Save Profile</button></form></div>"+
 "<div class='panel'><h3>🔐 Change password</h3><form id='changepw-form' autocomplete='off'>"+
 "<label>Current password<input type='password' id='cp-current' required autocomplete='current-password'></label>"+
@@ -415,14 +415,11 @@ const w=img.width*scale,h=img.height*scale;ctx.drawImage(img,(size-w)/2,(size-h)
 URL.revokeObjectURL(url);
 let dataUrl=canvas.toDataURL("image/webp",.82);
 if(!dataUrl.startsWith("data:image/webp"))dataUrl=canvas.toDataURL("image/jpeg",.82);
-const box=document.getElementById("avatar-preview-box");
-box.innerHTML="<div style='display:flex;gap:14px;align-items:center;margin-top:14px;flex-wrap:wrap'><img class='avatar-preview' src='"+dataUrl+"' alt='Preview'>"+
-"<div><p>Preview — theek lage to save karo.</p><button type='button' class='btn btn-primary' id='avatar-save' style='margin-top:8px'>Save picture</button></div></div>";
-document.getElementById("avatar-save").onclick=async e=>{e.target.disabled=true;e.target.textContent="Saving...";
-try{await api("/api/me/avatar",{method:"PUT",body:JSON.stringify({image:dataUrl})});
+setMsg("app-msg","⏳ Saving your profile picture...",true);
+(async()=>{try{await api("/api/me/avatar",{method:"PUT",body:JSON.stringify({image:dataUrl})});
 setMsg("app-msg","✅ Profile picture updated.",true);dashData=null;loadDashboard()}
-catch(err){setMsg("app-msg",err.message,false);e.target.disabled=false;e.target.textContent="Save picture"}}};
-img.onerror=()=>{URL.revokeObjectURL(url);setMsg("app-msg","Picture parhi nahi gayi — doosri picture try karo.",false)};
+catch(err){setMsg("app-msg",err.message,false)}})()};
+img.onerror=()=>{URL.revokeObjectURL(url);setMsg("app-msg","The picture could not be read — please try another picture.",false)};
 img.src=url};
 const ar=document.getElementById("avatar-remove");
 if(ar)ar.onclick=async()=>{ar.disabled=true;
@@ -451,29 +448,29 @@ setMsg("app-msg","✅ Enrollment "+b.dataset.st+".",true);loadAdmin()}catch(err)
 box.querySelectorAll("[data-rev]").forEach(b=>b.onclick=async()=>{b.disabled=true;
 try{await api("/api/admin/reviews/"+b.dataset.rev,{method:"POST",body:JSON.stringify({status:b.dataset.st})});
 setMsg("app-msg","✅ Review "+b.dataset.st+".",true);loadAdmin()}catch(err){setMsg("app-msg",err.message,false);b.disabled=false}})}
-catch(err){box.innerHTML="<p>Admin data load nahi hua: "+esc(err.message)+"</p>"}}
+catch(err){box.innerHTML="<p>Admin data could not be loaded: "+esc(err.message)+"</p>"}}
 function logout(){localStorage.removeItem("portal_token");dashData=null;showAuth("Logged out successfully.",true)}
 document.getElementById("top-logout").addEventListener("click",logout);
 document.getElementById("logout-side").addEventListener("click",logout);
 document.getElementById("enroll-ccna-side").addEventListener("click",e=>enroll(e.target));
-/* Auth flows: signup -> verify -> dobara login lazmi */
+/* Auth flows: signup -> verify -> login again required */
 document.getElementById("toggle-pw").addEventListener("click",()=>{const i=document.getElementById("login-password");const show=i.type==="password";i.type=show?"text":"password";document.getElementById("toggle-pw").textContent=show?"🙈 Hide":"👁 Show";i.focus()});
 document.getElementById("login-form").addEventListener("submit",async e=>{e.preventDefault();busy(e.target,true,"Logging in...");
-setMsg("login-msg","⏳ Logging in... server waking up ho to kuch seconds lag sakte hain.",true);setMsg("auth-msg","",true);
+setMsg("login-msg","⏳ Logging in... this may take a few seconds if the server is waking up.",true);setMsg("auth-msg","",true);
 const em=document.getElementById("login-email").value.trim();
 try{const d=await api("/api/auth/login",{method:"POST",body:JSON.stringify({email:em,password:document.getElementById("login-password").value})});
 localStorage.setItem("portal_token",d.token);clearAuthFields();setMsg("auth-msg","",true);dashData=null;setTab("overview");loadDashboard()}
 catch(err){if(err.status===403){document.getElementById("verify-email").value=em;showForm("verify-form");
-setMsg("auth-msg","📧 "+err.message+" Code na mile to Resend code dabao (spam folder bhi check karo).",false)}
+setMsg("auth-msg","📧 "+err.message+" If you do not receive the code, tap Resend code (also check your spam folder).",false)}
 else{document.getElementById("login-email").value=em;document.getElementById("login-password").value="";
-let m=err.message;if(err.status===401)m="❌ Wrong email or password — email aur password dobara check karo. Password bhool gaye ho to neeche Forgot password dabao.";
-else if(err.status===422)m="❌ Email ya password ka format theek nahi — sahi email likho aur password dobara dalo.";
-else if(!err.status)m="⚠️ Server abhi jaag raha hai ya internet slow hai — kuch seconds baad dobara Login dabao. Tumhara email bhara rakha hai.";
+let m=err.message;if(err.status===401)m="❌ Wrong email or password — please check both and try again. Forgot your password? Tap Forgot password below.";
+else if(err.status===422)m="❌ Invalid email or password format — please enter a valid email and try again.";
+else if(!err.status)m="⚠️ The server is waking up or your connection is slow — please tap Login again in a few seconds. Your email has been kept filled in.";
 setMsg("login-msg",m,false);document.getElementById("login-password").focus()}}busy(e.target,false)});
 document.getElementById("signup-form").addEventListener("submit",async e=>{e.preventDefault();
 if(!pwStrong(document.getElementById("signup-password").value)){setMsg("auth-msg",PW_ERR,false);return}
 if(document.getElementById("signup-password").value!==document.getElementById("signup-confirm").value){
-setMsg("auth-msg","Passwords do not match — dono jagah same password likho.",false);return}
+setMsg("auth-msg","Passwords do not match — please enter the same password in both fields.",false);return}
 busy(e.target,true,"Creating account...");
 try{const d=await api("/api/auth/signup",{method:"POST",body:JSON.stringify({name:document.getElementById("signup-name").value,
 email:document.getElementById("signup-email").value,password:document.getElementById("signup-password").value})});
