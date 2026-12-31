@@ -314,13 +314,24 @@ html,body{overflow-x:clip}
 @media(max-width:480px){.lesson-row{flex-wrap:wrap}.activity-row{flex-wrap:wrap}.activity-row .bar{flex:1 1 100%;order:3}}
 </style>
 <style>
-/* Ghost/double-text fix (2026-12-31): reveal ek dafa, blur/rotate/scale nahi,
-   child double-animation nahi — desktop/phone/tablet sab par saaf text. */
-.reveal,.reveal[data-slide="left"],.reveal[data-slide="right"],.reveal[data-slide="zoom"]{
-  transform:translateY(24px);filter:none;opacity:0;transition:opacity .55s ease,transform .55s ease}
-.reveal.in{opacity:1;transform:none;filter:none;transition:opacity .55s ease,transform .55s ease}
+/* Scroll slideshow REPLAY (Zohaib rule, restored 2026-12-31): sections slide
+   in on EVERY scroll, both directions. Ghost-safe: transform+opacity only,
+   NO blur/rotate/scale, NO child double-animation — that combo caused the
+   ghost/double text, not the replay itself. Layout untouched (transforms
+   don't reflow), overflow-x clip already on html/body. */
+.reveal{--sy:1;opacity:0;filter:none;transform:translateY(calc(var(--sy)*46px));
+  transition:opacity .6s ease,transform .75s cubic-bezier(.16,1,.3,1)}
+.reveal[data-from="top"]{--sy:-1}
+.reveal[data-slide="left"]{transform:translateX(-58px) translateY(calc(var(--sy)*14px))}
+.reveal[data-slide="right"]{transform:translateX(58px) translateY(calc(var(--sy)*14px))}
+.reveal[data-slide="zoom"]{transform:translateY(calc(var(--sy)*38px))}
+.reveal.in{opacity:1;transform:none;filter:none;
+  transition:opacity .7s ease var(--d,0ms),transform .85s cubic-bezier(.16,1,.3,1) var(--d,0ms)}
 .reveal.in .card,.reveal.in .step,.reveal.in .lang-chips span,.reveal.in .v4-stats div{animation:none}
-@media(max-width:900px){.reveal,.reveal[data-slide="left"],.reveal[data-slide="right"],.reveal[data-slide="zoom"]{transform:translateY(16px)}}
+@media(max-width:900px){
+  .reveal,.reveal[data-slide="left"],.reveal[data-slide="right"],.reveal[data-slide="zoom"]{
+    transform:translateY(calc(var(--sy)*30px));transition:opacity .5s ease,transform .6s cubic-bezier(.16,1,.3,1)}
+  .reveal.in{transform:none;transition:opacity .55s ease var(--d,0ms),transform .65s cubic-bezier(.16,1,.3,1) var(--d,0ms)}}
 </style>
 <noscript><style>.reveal{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 
@@ -346,9 +357,9 @@ html,body{overflow-x:clip}
 .activity-row .val{flex:0 0 auto;color:var(--muted)}
 @media(max-width:900px){
   .reveal,.reveal[data-slide="left"],.reveal[data-slide="right"],.reveal[data-slide="zoom"]{
-    transform:translateY(16px);filter:none;opacity:0;
-    transition:opacity .4s ease,transform .4s ease}
-  .reveal.in{opacity:1;transform:none;filter:none;transition:opacity .4s ease,transform .4s ease}
+    transform:translateY(calc(var(--sy)*30px));filter:none;opacity:0;
+    transition:opacity .5s ease,transform .6s cubic-bezier(.16,1,.3,1)}
+  .reveal.in{opacity:1;transform:none;filter:none;transition:opacity .55s ease var(--d,0ms),transform .65s cubic-bezier(.16,1,.3,1) var(--d,0ms)}
   .reveal.in .card,.reveal.in .step{animation:none}
   /* Background animation ON on phone too (Zohaib, 2026-12-31), optimized:
      particles canvas with few nodes + no shadowBlur + 30fps (JS below),
@@ -618,10 +629,11 @@ if(el.classList.contains('sec-head'))el.dataset.slide='left';
 else if(el.classList.contains('card'))el.dataset.slide=(idx%2?'right':'left');
 else if(el.querySelector('img'))el.dataset.slide='zoom';});
 if(reduced||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
-/* animate once on every screen — replay se ghost/double text hota tha */
-els.forEach(function(el){el.style.setProperty('--d','0ms')});
+/* replay every scroll, direction-aware: exit upar se to wapas upar se slide,
+   neeche se to neeche se. Ghost-safe CSS upar hai (blur/rotate nahi). */
 var io1=new IntersectionObserver(function(es){es.forEach(function(e){
-if(e.isIntersecting){e.target.classList.add('in');io1.unobserve(e.target)}})},{threshold:.05,rootMargin:'0px 0px -4% 0px'});
+if(e.isIntersecting){e.target.classList.add('in')}
+else{e.target.dataset.from=(e.boundingClientRect.top<0?'top':'bottom');e.target.classList.remove('in')}})},{threshold:.05,rootMargin:'0px 0px -4% 0px'});
 els.forEach(function(el){io1.observe(el)});})();
 
 
