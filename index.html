@@ -174,6 +174,12 @@ section[style]{background:rgba(10,15,38,.55)!important}
 .portal-form input:focus,.portal-form textarea:focus{outline:2px solid var(--accent);border-color:transparent}
 .portal-note{color:var(--muted);font-size:.92rem;margin-top:12px}.portal-note a{color:var(--accent);font-weight:700}
 .portal-msg{margin-top:12px;font-weight:600;color:var(--accent)}
+/* Strong password checklist (2026-12-31) */
+.pw-check{list-style:none;margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:.88rem}
+.pw-check li{color:var(--muted);display:flex;gap:7px;align-items:center;min-width:0}
+.pw-check li::before{content:"✗";font-weight:800;color:#fb7185;flex:none}
+.pw-check li.ok{color:#34d399}.pw-check li.ok::before{content:"✓";color:#34d399}
+@media(max-width:520px){.pw-check{grid-template-columns:1fr}}
 .progress-bar{height:12px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin:8px 0}
 .progress-bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#e11d48);border-radius:99px}
 .finding{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:12px;background:rgba(255,255,255,.03)}
@@ -475,7 +481,11 @@ html,body{overflow-x:clip}
 <form id="signup-form" class="portal-form" style="display:none">
 <input type="text" id="signup-name" placeholder="Full name" required autocomplete="name">
 <input type="email" id="signup-email" placeholder="Your email" required autocomplete="email">
-<input type="password" id="signup-password" placeholder="Password (8+ characters)" required minlength="8" autocomplete="new-password">
+<input type="password" id="signup-password" placeholder="Strong password (8–16 characters)" required minlength="8" maxlength="16" autocomplete="new-password">
+<ul class="pw-check" id="signup-pw-check" aria-live="polite">
+<li data-rule="len">8–16 characters</li><li data-rule="upper">One uppercase letter (A–Z)</li>
+<li data-rule="lower">One lowercase letter (a–z)</li><li data-rule="num">One number (0–9)</li>
+<li data-rule="special">One special character (@ # $ !)</li></ul>
 <button class="btn btn-primary" type="submit">Create Account — Send Verification Code</button></form>
 <form id="verify-form" class="portal-form" style="display:none">
 <p class="portal-note">📧 We emailed a 6-digit verification code. Enter it within 15 minutes to activate your account.</p>
@@ -490,7 +500,11 @@ html,body{overflow-x:clip}
 <form id="reset-form" class="portal-form" style="display:none">
 <input type="email" id="reset-email" placeholder="Your email" required>
 <input type="text" id="reset-code" placeholder="6-digit reset code" required maxlength="6" inputmode="numeric">
-<input type="password" id="reset-password" placeholder="New password (8+ characters)" required minlength="8" autocomplete="new-password">
+<input type="password" id="reset-password" placeholder="New strong password (8–16 characters)" required minlength="8" maxlength="16" autocomplete="new-password">
+<ul class="pw-check" id="reset-pw-check" aria-live="polite">
+<li data-rule="len">8–16 characters</li><li data-rule="upper">One uppercase letter (A–Z)</li>
+<li data-rule="lower">One lowercase letter (a–z)</li><li data-rule="num">One number (0–9)</li>
+<li data-rule="special">One special character (@ # $ !)</li></ul>
 <button class="btn btn-primary" type="submit">Set New Password</button></form>
 <p class="portal-msg" id="auth-msg"></p></div>
 <div class="card reveal"><h3>📊 My Student Profile</h3>
@@ -773,7 +787,18 @@ document.getElementById("login-form").addEventListener("submit",async e=>{e.prev
     email:document.getElementById("login-email").value,password:document.getElementById("login-password").value})});
     localStorage.setItem("portal_token",d.token); setMsg("auth-msg","Welcome back, "+d.user.name+"!"); loadDashboard();
   }catch(err){ setMsg("auth-msg", err.message==="Failed to fetch"?OFFLINE_MSG:err.message); }});
+/* Strong password policy: 8-16, upper, lower, number, special (2026-12-31) */
+function pwRules(pw){return {len:pw.length>=8&&pw.length<=16,upper:/[A-Z]/.test(pw),
+  lower:/[a-z]/.test(pw),num:/[0-9]/.test(pw),special:/[^A-Za-z0-9]/.test(pw)};}
+function pwStrong(pw){const r=pwRules(pw);return Object.keys(r).every(k=>r[k]);}
+function bindPwCheck(inputId,listId){const inp=document.getElementById(inputId),list=document.getElementById(listId);
+  if(!inp||!list)return; const update=()=>{const r=pwRules(inp.value);
+    list.querySelectorAll("li").forEach(li=>li.classList.toggle("ok",!!r[li.dataset.rule]));};
+  inp.addEventListener("input",update); update();}
+bindPwCheck("signup-password","signup-pw-check"); bindPwCheck("reset-password","reset-pw-check");
+const PW_ERR="Password is too weak — use 8–16 characters with one uppercase letter, one lowercase letter, one number and one special character (@ # $ !).";
 document.getElementById("signup-form").addEventListener("submit",async e=>{e.preventDefault();
+  if(!pwStrong(document.getElementById("signup-password").value)){setMsg("auth-msg",PW_ERR);return;}
   try{const d=await api("/api/auth/signup",{method:"POST",body:JSON.stringify({
     name:document.getElementById("signup-name").value,email:document.getElementById("signup-email").value,
     password:document.getElementById("signup-password").value})});
@@ -794,6 +819,7 @@ document.getElementById("forgot-form").addEventListener("submit",async e=>{e.pre
     document.getElementById("reset-email").value=em; showForm("reset-form"); setMsg("auth-msg",d.message);
   }catch(err){ setMsg("auth-msg",err.message); }});
 document.getElementById("reset-form").addEventListener("submit",async e=>{e.preventDefault();
+  if(!pwStrong(document.getElementById("reset-password").value)){setMsg("auth-msg",PW_ERR);return;}
   try{const d=await api("/api/auth/reset",{method:"POST",body:JSON.stringify({
     email:document.getElementById("reset-email").value,code:document.getElementById("reset-code").value,
     password:document.getElementById("reset-password").value})});
