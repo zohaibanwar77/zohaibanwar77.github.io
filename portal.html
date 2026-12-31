@@ -129,7 +129,8 @@ input:-webkit-autofill{-webkit-box-shadow:0 0 0 60px #0d152e inset;-webkit-text-
     <p class="msg" id="auth-msg" role="status" aria-live="polite"></p>
   <form id="login-form" autocomplete="off">
       <label>Email<input type="email" id="login-email" placeholder="Your email" required autocomplete="off"></label>
-      <label>Password<input type="password" id="login-password" placeholder="Password" required autocomplete="off"></label>
+      <label>Password<span style="display:flex;gap:8px"><input type="password" id="login-password" placeholder="Password" required autocomplete="off" style="flex:1;min-width:0"><button type="button" id="toggle-pw" class="btn btn-ghost btn-sm" aria-label="Show password" style="flex:none">👁 Show</button></span></label>
+      <p class="msg" id="login-msg" role="alert" aria-live="assertive" style="margin:0"></p>
       <button class="btn btn-primary" type="submit">Login to Dashboard</button>
       <p class="note"><a href="#" id="show-forgot">Forgot password?</a></p>
     </form>
@@ -240,7 +241,7 @@ clearTimeout(timer);const data=await r.json().catch(()=>({}));
 if(!r.ok){let d=data.detail;if(Array.isArray(d))d=d.map(x=>((x.loc||[]).slice(-1)[0]||"field")+": "+(x.msg||"invalid")).join(" · ");
 const err=new Error(d||"Request failed — please try again.");err.status=r.status;throw err}return data}
 function setMsg(id,text,ok){const el=document.getElementById(id);if(!el)return;el.textContent=text||"";
-el.classList.toggle("ok",ok===true);el.classList.toggle("err",ok===false);if(text)el.scrollIntoView({behavior:"smooth",block:"nearest"})} 
+el.classList.toggle("ok",ok===true);el.classList.toggle("err",ok===false);if(text&&el.id!=="login-msg")el.scrollIntoView({behavior:"smooth",block:"nearest"})} 
 function busy(form,on,label){if(!form)return;form.querySelectorAll("button").forEach(b=>{b.disabled=on;
 if(on&&b.type==="submit"){b.dataset.label=b.textContent;b.textContent=label||"Please wait..."}
 if(!on&&b.dataset.label){b.textContent=b.dataset.label;delete b.dataset.label}})}
@@ -456,8 +457,9 @@ document.getElementById("top-logout").addEventListener("click",logout);
 document.getElementById("logout-side").addEventListener("click",logout);
 document.getElementById("enroll-ccna-side").addEventListener("click",e=>enroll(e.target));
 /* Auth flows: signup -> verify -> dobara login lazmi */
+document.getElementById("toggle-pw").addEventListener("click",()=>{const i=document.getElementById("login-password");const show=i.type==="password";i.type=show?"text":"password";document.getElementById("toggle-pw").textContent=show?"🙈 Hide":"👁 Show";i.focus()});
 document.getElementById("login-form").addEventListener("submit",async e=>{e.preventDefault();busy(e.target,true,"Logging in...");
-setMsg("auth-msg","⏳ Logging in... server waking up ho to kuch seconds lag sakte hain.",true);
+setMsg("login-msg","⏳ Logging in... server waking up ho to kuch seconds lag sakte hain.",true);setMsg("auth-msg","",true);
 const em=document.getElementById("login-email").value.trim();
 try{const d=await api("/api/auth/login",{method:"POST",body:JSON.stringify({email:em,password:document.getElementById("login-password").value})});
 localStorage.setItem("portal_token",d.token);clearAuthFields();setMsg("auth-msg","",true);dashData=null;setTab("overview");loadDashboard()}
@@ -467,7 +469,7 @@ else{document.getElementById("login-email").value=em;document.getElementById("lo
 let m=err.message;if(err.status===401)m="❌ Wrong email or password — email aur password dobara check karo. Password bhool gaye ho to neeche Forgot password dabao.";
 else if(err.status===422)m="❌ Email ya password ka format theek nahi — sahi email likho aur password dobara dalo.";
 else if(!err.status)m="⚠️ Server abhi jaag raha hai ya internet slow hai — kuch seconds baad dobara Login dabao. Tumhara email bhara rakha hai.";
-setMsg("auth-msg",m,false);document.getElementById("login-password").focus()}}busy(e.target,false)});
+setMsg("login-msg",m,false);document.getElementById("login-password").focus()}}busy(e.target,false)});
 document.getElementById("signup-form").addEventListener("submit",async e=>{e.preventDefault();
 if(!pwStrong(document.getElementById("signup-password").value)){setMsg("auth-msg",PW_ERR,false);return}
 if(document.getElementById("signup-password").value!==document.getElementById("signup-confirm").value){
