@@ -356,6 +356,8 @@ html,body{overflow-x:clip}
   .svc:hover,.jcard:hover,.soc:hover,.btn:hover{transform:none}
 }
 </style>
+<link rel="preconnect" href="https://zohaib-anwar-backend.onrender.com" crossorigin>
+<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
 </head>
 <body>
 <canvas id="particles"></canvas>
@@ -456,7 +458,7 @@ html,body{overflow-x:clip}
 <a class="btn btn-ghost" href="https://github.com/zohaibanwar77/ShellHunt-Pro" target="_blank" rel="noopener">View on GitHub</a>
 </div>
 </div>
-<div class="reveal"><img src="https://raw.githubusercontent.com/zohaibanwar77/ShellHunt-Pro/main/docs/images/shellhunt-dashboard-v5.7.9.svg" alt="ShellHunt-Pro v5.7.9 dashboard with populated sample scan" loading="lazy" onerror="this.style.display='none'"></div>
+<div class="reveal"><img src="https://raw.githubusercontent.com/zohaibanwar77/ShellHunt-Pro/main/docs/images/shellhunt-dashboard-v5.7.9.svg" alt="ShellHunt-Pro v5.7.9 dashboard with populated sample scan" width="1200" height="675" style="aspect-ratio:16/9;width:100%;height:auto" loading="lazy" decoding="async" onerror="this.style.display='none'"></div>
 </div></div></section>
 
 
@@ -958,10 +960,11 @@ function renderDashboard(){
     box.innerHTML="<p style='color:var(--muted)'>Logged out from all devices. Login again to continue.</p>";});
   if(d.user.role==="admin"&&dashTab==="profile")loadAdmin();
   box.querySelectorAll("[data-complete]").forEach(b=>b.addEventListener("click",async()=>{
-    b.disabled=true; b.textContent="Saving...";
+    const row=b.closest(".lesson-row"); b.disabled=true; b.textContent="✅ Watched";
+    if(row)row.classList.add("done"); /* optimistic UI, rolled back on error */
     try{await api("/api/lessons/"+b.dataset.complete+"/watch",{method:"POST",body:JSON.stringify({seconds:0,completed:true})});
       setMsg("auth-msg","✅ Progress saved to your account."); loadDashboard();
-    }catch(err){b.disabled=false;b.textContent="Mark watched ✓";setMsg("auth-msg",err.message);}
+    }catch(err){b.disabled=false;b.textContent="Mark watched ✓";if(row)row.classList.remove("done");setMsg("auth-msg",err.message,false);}
   }));
 }
 async function loadAdmin(){
