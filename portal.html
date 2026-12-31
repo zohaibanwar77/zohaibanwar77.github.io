@@ -40,7 +40,10 @@ input:focus,textarea:focus{outline:2px solid var(--accent);border-color:transpar
 input:-webkit-autofill{-webkit-box-shadow:0 0 0 60px #0d152e inset;-webkit-text-fill-color:var(--text);caret-color:var(--text);border-radius:12px}
 .note{color:var(--muted);font-size:.92rem;text-align:center}
 .note a{font-weight:700}
-.msg{margin-top:16px;font-weight:600;min-height:1.4em;overflow-wrap:anywhere}
+.msg{margin:14px 0 4px;font-weight:700;min-height:1.4em;overflow-wrap:anywhere;padding:0;border-radius:12px}
+.msg:not(:empty){padding:12px 14px}
+.msg.err{background:rgba(251,45,93,.14);border:1px solid rgba(251,45,93,.55)}
+.msg.ok{background:rgba(34,197,94,.13);border:1px solid rgba(34,197,94,.5)}
 .msg.ok{color:var(--ok)} .msg.err{color:var(--err)}
 .pw-check{list-style:none;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:.86rem}
 .pw-check li{color:var(--muted);display:flex;gap:7px;align-items:center;min-width:0}
@@ -123,7 +126,8 @@ input:-webkit-autofill{-webkit-box-shadow:0 0 0 60px #0d152e inset;-webkit-text-
       <button type="button" id="tab-login" class="active">Login</button>
       <button type="button" id="tab-signup">Create Account</button>
     </div>
-    <form id="login-form" autocomplete="off">
+    <p class="msg" id="auth-msg" role="status" aria-live="polite"></p>
+  <form id="login-form" autocomplete="off">
       <label>Email<input type="email" id="login-email" placeholder="Your email" required autocomplete="off"></label>
       <label>Password<input type="password" id="login-password" placeholder="Password" required autocomplete="off"></label>
       <button class="btn btn-primary" type="submit">Login to Dashboard</button>
@@ -166,8 +170,7 @@ input:-webkit-autofill{-webkit-box-shadow:0 0 0 60px #0d152e inset;-webkit-text-
       <button class="btn btn-ghost" type="button" id="resend-reset">Resend reset code</button>
       <p class="note"><a href="#" class="show-login">Back to login</a></p>
     </form>
-    <p class="msg" id="auth-msg" role="status" aria-live="polite"></p>
-  </div>
+</div>
   <p class="note" style="margin-top:16px">Course payment details are shared in DM only on Telegram <a href="https://t.me/luffyempire77" target="_blank" rel="noopener">@luffyempire77</a>. Access unlocks after payment verification.</p>
 </section>
 
@@ -237,14 +240,14 @@ clearTimeout(timer);const data=await r.json().catch(()=>({}));
 if(!r.ok){let d=data.detail;if(Array.isArray(d))d=d.map(x=>((x.loc||[]).slice(-1)[0]||"field")+": "+(x.msg||"invalid")).join(" · ");
 const err=new Error(d||"Request failed — please try again.");err.status=r.status;throw err}return data}
 function setMsg(id,text,ok){const el=document.getElementById(id);if(!el)return;el.textContent=text||"";
-el.classList.toggle("ok",ok===true);el.classList.toggle("err",ok===false)}
+el.classList.toggle("ok",ok===true);el.classList.toggle("err",ok===false);if(text)el.scrollIntoView({behavior:"smooth",block:"nearest"})} 
 function busy(form,on,label){if(!form)return;form.querySelectorAll("button").forEach(b=>{b.disabled=on;
 if(on&&b.type==="submit"){b.dataset.label=b.textContent;b.textContent=label||"Please wait..."}
 if(!on&&b.dataset.label){b.textContent=b.dataset.label;delete b.dataset.label}})}
 function clearAuthFields(){["login-form","signup-form","verify-form","forgot-form","reset-form"].forEach(id=>{
 const f=document.getElementById(id);if(f){f.reset();f.querySelectorAll("input").forEach(i=>i.value="")}});
 bindPwCheck("signup-password","signup-pw-check");bindPwCheck("reset-password","reset-pw-check")}
-addEventListener("pageshow",()=>{clearAuthFields();setTimeout(clearAuthFields,150)});
+
 const FORMS=["login-form","signup-form","verify-form","forgot-form","reset-form"];
 function showForm(id){FORMS.forEach(f=>document.getElementById(f).style.display=f===id?"flex":"none");
 document.getElementById("tab-login").classList.toggle("active",id==="login-form");
@@ -454,12 +457,17 @@ document.getElementById("logout-side").addEventListener("click",logout);
 document.getElementById("enroll-ccna-side").addEventListener("click",e=>enroll(e.target));
 /* Auth flows: signup -> verify -> dobara login lazmi */
 document.getElementById("login-form").addEventListener("submit",async e=>{e.preventDefault();busy(e.target,true,"Logging in...");
-const em=document.getElementById("login-email").value;
+setMsg("auth-msg","⏳ Logging in... server waking up ho to kuch seconds lag sakte hain.",true);
+const em=document.getElementById("login-email").value.trim();
 try{const d=await api("/api/auth/login",{method:"POST",body:JSON.stringify({email:em,password:document.getElementById("login-password").value})});
 localStorage.setItem("portal_token",d.token);clearAuthFields();setMsg("auth-msg","",true);dashData=null;setTab("overview");loadDashboard()}
 catch(err){if(err.status===403){document.getElementById("verify-email").value=em;showForm("verify-form");
 setMsg("auth-msg","📧 "+err.message+" Code na mile to Resend code dabao (spam folder bhi check karo).",false)}
-else setMsg("auth-msg",err.message,false)}busy(e.target,false)});
+else{document.getElementById("login-email").value=em;document.getElementById("login-password").value="";
+let m=err.message;if(err.status===401)m="❌ Wrong email or password — email aur password dobara check karo. Password bhool gaye ho to neeche Forgot password dabao.";
+else if(err.status===422)m="❌ Email ya password ka format theek nahi — sahi email likho aur password dobara dalo.";
+else if(!err.status)m="⚠️ Server abhi jaag raha hai ya internet slow hai — kuch seconds baad dobara Login dabao. Tumhara email bhara rakha hai.";
+setMsg("auth-msg",m,false);document.getElementById("login-password").focus()}}busy(e.target,false)});
 document.getElementById("signup-form").addEventListener("submit",async e=>{e.preventDefault();
 if(!pwStrong(document.getElementById("signup-password").value)){setMsg("auth-msg",PW_ERR,false);return}
 if(document.getElementById("signup-password").value!==document.getElementById("signup-confirm").value){
