@@ -313,6 +313,15 @@ html,body{overflow-x:clip}
 .skeleton{height:18px;border-radius:8px;background:linear-gradient(90deg,rgba(56,189,248,.12),rgba(251,44,93,.18),rgba(56,189,248,.12));margin:10px 0}
 @media(max-width:480px){.lesson-row{flex-wrap:wrap}.activity-row{flex-wrap:wrap}.activity-row .bar{flex:1 1 100%;order:3}}
 </style>
+<style>
+/* Ghost/double-text fix (2026-12-31): reveal ek dafa, blur/rotate/scale nahi,
+   child double-animation nahi — desktop/phone/tablet sab par saaf text. */
+.reveal,.reveal[data-slide="left"],.reveal[data-slide="right"],.reveal[data-slide="zoom"]{
+  transform:translateY(24px);filter:none;opacity:0;transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none;filter:none;transition:opacity .55s ease,transform .55s ease}
+.reveal.in .card,.reveal.in .step,.reveal.in .lang-chips span,.reveal.in .v4-stats div{animation:none}
+@media(max-width:900px){.reveal,.reveal[data-slide="left"],.reveal[data-slide="right"],.reveal[data-slide="zoom"]{transform:translateY(16px)}}
+</style>
 <noscript><style>.reveal{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 
 <style>
@@ -365,7 +374,7 @@ html,body{overflow-x:clip}
 <a class="logo" href="#top">Zohaib<span>.</span>Anwar</a>
 <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks">☰</button>
 <div class="navlinks" id="navlinks">
-<a href="#about">About</a><a href="#services">Services</a><a href="#skills">Skills</a><a href="#journey">Education</a><a href="#project">Project</a><a href="#courses">Courses</a><a href="#portal">Student Portal</a><a href="#scan">Free Scan</a><a href="#contact">Contact</a>
+<a href="#about">About</a><a href="#services">Services</a><a href="#skills">Skills</a><a href="#journey">Education</a><a href="#project">Project</a><a href="#courses">Courses</a><a href="portal.html">Student Portal</a><a href="#scan">Free Scan</a><a href="#contact">Contact</a>
 </div>
 </nav></div></header>
 
@@ -524,54 +533,12 @@ html,body{overflow-x:clip}
 
 <section id="portal"><div class="wrap">
 <div class="sec-head reveal"><span class="kicker">Student Portal</span><h2>Your VIP learning dashboard</h2>
-<p>Login to track your course progress, unlock classes after enrollment approval, and earn your certificate.</p></div>
-<div class="portal-grid">
-<div class="card reveal"><h3>🎓 Student Account</h3>
-<form id="login-form" class="portal-form" autocomplete="off">
-<input type="email" id="login-email" placeholder="Your email" required autocomplete="off">
-<input type="password" id="login-password" placeholder="Password" required autocomplete="off">
-<button class="btn btn-primary" type="submit">Login to Dashboard</button></form>
-<p class="portal-note">New student? <a href="#" id="show-signup">Create free account</a> · <a href="#" id="show-forgot">Forgot password?</a></p>
-<form id="signup-form" class="portal-form" autocomplete="off" style="display:none">
-<input type="text" id="signup-name" placeholder="Full name" required autocomplete="off">
-<input type="email" id="signup-email" placeholder="Your email" required autocomplete="off">
-<input type="password" id="signup-password" placeholder="Strong password (8–16 characters)" required minlength="8" maxlength="16" autocomplete="new-password" aria-label="Password">
-<input type="password" id="signup-confirm" placeholder="Confirm password" required minlength="8" maxlength="16" autocomplete="new-password" aria-label="Confirm password">
-<ul class="pw-check" id="signup-pw-check" aria-live="polite">
-<li data-rule="len">8–16 characters</li><li data-rule="upper">One uppercase letter (A–Z)</li>
-<li data-rule="lower">One lowercase letter (a–z)</li><li data-rule="num">One number (0–9)</li>
-<li data-rule="special">One special character (@ # $ !)</li></ul>
-<button class="btn btn-primary" type="submit">Create Account — Send Verification Code</button>
-<p class="portal-note">Already have an account? <a href="#" class="show-login">Login</a></p></form>
-<form id="verify-form" class="portal-form" autocomplete="off" style="display:none">
-<p class="portal-note">📧 We emailed a 6-digit verification code. Enter it within 15 minutes to activate your account.</p>
-<input type="email" id="verify-email" placeholder="Your email" required>
-<input type="text" id="verify-code" placeholder="6-digit code" required maxlength="6" inputmode="numeric" autocomplete="one-time-code">
-<button class="btn btn-primary" type="submit">Verify Email &amp; Activate</button>
-<button class="btn btn-ghost" type="button" id="resend-code">Resend code</button>
-<p class="portal-note">Check inbox and spam folder. <a href="#" class="show-login">Back to login</a></p></form>
-<form id="forgot-form" class="portal-form" autocomplete="off" style="display:none">
-<p class="portal-note">Enter your email — we will send a password reset code.</p>
-<input type="email" id="forgot-email" placeholder="Your email" required>
-<button class="btn btn-primary" type="submit">Send Reset Code</button>
-<p class="portal-note"><a href="#" class="show-login">Back to login</a></p></form>
-<form id="reset-form" class="portal-form" autocomplete="off" style="display:none">
-<input type="email" id="reset-email" placeholder="Your email" required>
-<input type="text" id="reset-code" placeholder="6-digit reset code" required maxlength="6" inputmode="numeric">
-<input type="password" id="reset-password" placeholder="New strong password (8–16 characters)" required minlength="8" maxlength="16" autocomplete="off">
-<ul class="pw-check" id="reset-pw-check" aria-live="polite">
-<li data-rule="len">8–16 characters</li><li data-rule="upper">One uppercase letter (A–Z)</li>
-<li data-rule="lower">One lowercase letter (a–z)</li><li data-rule="num">One number (0–9)</li>
-<li data-rule="special">One special character (@ # $ !)</li></ul>
-<button class="btn btn-primary" type="submit">Set New Password</button>
-<button class="btn btn-ghost" type="button" id="resend-reset">Resend reset code</button>
-<p class="portal-note"><a href="#" class="show-login">Back to login</a></p></form>
-<p class="portal-msg" id="auth-msg" role="status" aria-live="polite"></p></div>
-<div class="card reveal"><h3>📊 My Student Profile</h3>
-<div id="dashboard"><p style="color:var(--muted)">Login to see your profile, enrolled courses, class progress and certificate status.</p></div>
-<button class="btn btn-ghost" id="enroll-ccna" type="button">Request CCNA Course Access — $50</button>
-<button class="btn btn-ghost" id="logout-btn" type="button" style="display:none">Logout</button>
-<p class="portal-note">Payment details are shared in DM only on Telegram @luffyempire77. Access unlocks after payment verification.</p></div>
+<p>Apna alag student profile — courses, class progress, daily activity aur certificate, sab ek professional dashboard mein.</p></div>
+<div class="card reveal" style="text-align:center;padding:40px 28px">
+<h3 style="font-size:1.5rem;margin-bottom:10px">🎓 Zohaib Anwar Academy — Student Portal</h3>
+<p style="color:var(--muted);max-width:620px;margin:0 auto 22px">Create a free account, verify your email, then login to your own dashboard. Track kitna course dekha, daily progress save hota hai, aur course complete par certificate bhi milta hai.</p>
+<a class="btn btn-primary" href="portal.html" style="font-size:1.05rem;padding:16px 36px">Open Student Portal →</a>
+<p class="portal-note" style="margin-top:16px">Payment details are shared in DM only on Telegram @luffyempire77. Access unlocks after payment verification.</p>
 </div></div></section>
 
 <section id="scan" style="background:var(--bg2)"><div class="wrap">
@@ -651,17 +618,11 @@ if(el.classList.contains('sec-head'))el.dataset.slide='left';
 else if(el.classList.contains('card'))el.dataset.slide=(idx%2?'right':'left');
 else if(el.querySelector('img'))el.dataset.slide='zoom';});
 if(reduced||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
-var smallScreen=matchMedia('(max-width:900px)').matches;
-if(smallScreen){/* phone/tablet: animate once, never replay -> no ghosting/overlap */
+/* animate once on every screen — replay se ghost/double text hota tha */
 els.forEach(function(el){el.style.setProperty('--d','0ms')});
 var io1=new IntersectionObserver(function(es){es.forEach(function(e){
 if(e.isIntersecting){e.target.classList.add('in');io1.unobserve(e.target)}})},{threshold:.05,rootMargin:'0px 0px -4% 0px'});
-els.forEach(function(el){io1.observe(el)});return;}
-/* desktop: replay every scroll, direction-aware */
-var io=new IntersectionObserver(function(es){es.forEach(function(e){var el=e.target;
-if(e.isIntersecting&&e.intersectionRatio>=.08){el.classList.add('in')}
-else if(!e.isIntersecting){el.dataset.from=(e.boundingClientRect.top>0?'bottom':'top');el.classList.remove('in')}})},{threshold:[0,.08,.2],rootMargin:'-7% 0px -7% 0px'});
-els.forEach(function(el){io.observe(el)});})();
+els.forEach(function(el){io1.observe(el)});})();
 
 
 /* Particles/network background — ON on phone, tablet and desktop (Zohaib,
@@ -839,13 +800,6 @@ function openCourse(name){
 const API_BASE = "https://zohaib-anwar-backend.onrender.com";
 const OFFLINE_MSG = "Student portal is launching soon. For course access right now, contact Zohaib on Telegram @luffyempire77.";
 function portalToken(){return localStorage.getItem("portal_token")||""}
-/* Refresh par fields khali: browser form-restore/autofill values clear karo,
-   password kabhi persist na ho (Zohaib, 2026-12-31) */
-function clearAuthFields(){["login-form","signup-form","verify-form","forgot-form","reset-form"].forEach(function(id){
-  var f=document.getElementById(id); if(f) f.reset();
-  if(f) f.querySelectorAll("input").forEach(function(i){i.value="";});});
-  if(typeof bindPwCheck==="function"){bindPwCheck("signup-password","signup-pw-check");bindPwCheck("reset-password","reset-pw-check");}}
-addEventListener("pageshow",function(){clearAuthFields();setTimeout(clearAuthFields,150);});
 async function api(path, opts){
   opts = opts || {}; opts.headers = Object.assign({"Content-Type":"application/json"}, opts.headers||{});
   if(portalToken()) opts.headers["Authorization"] = "Bearer " + portalToken();
@@ -865,199 +819,7 @@ function setMsg(id, text, ok){const el=document.getElementById(id); if(!el)retur
 function busy(form,on,label){ if(!form)return; form.querySelectorAll("button").forEach(b=>{b.disabled=on;
   if(on&&b.type==="submit"){b.dataset.label=b.textContent;b.textContent=label||"Please wait...";}
   if(!on&&b.dataset.label){b.textContent=b.dataset.label;delete b.dataset.label;}});}
-let dashData=null, dashTab="overview";
-async function loadDashboard(){
-  const box=document.getElementById("dashboard"); if(!box||!portalToken()) return;
-  if(!dashData) box.innerHTML="<p style='color:var(--muted)'>Loading your dashboard... (server may take a few seconds to wake)</p><div class='skeleton'></div><div class='skeleton'></div><div class='skeleton'></div>";
-  try{
-    dashData=await api("/api/me/dashboard");
-    document.getElementById("logout-btn").style.display="inline-block";
-    ["login-form","signup-form","verify-form","forgot-form","reset-form"].forEach(f=>document.getElementById(f).style.display="none");
-    renderDashboard();
-  }catch(e){
-    if(e.status===401||/login|token/i.test(e.message)){localStorage.removeItem("portal_token");dashData=null;
-      document.getElementById("logout-btn").style.display="none";showForm("login-form");
-      box.innerHTML="<p style='color:var(--muted)'>Session expired. Please login again to open your dashboard.</p>";}
-    else box.innerHTML="<p style='color:var(--muted)'>"+OFFLINE_MSG+"</p>";
-  }
-}
-function renderDashboard(){
-  const box=document.getElementById("dashboard"), d=dashData; if(!box||!d) return;
-  const initials=d.user.name.split(" ").map(w=>w[0]).slice(0,2).join("").toUpperCase();
-  const since=d.user.member_since?new Date(d.user.member_since*1000).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):"";
-  const profile="<div class='finding' style='display:flex;gap:14px;align-items:center'><div style='width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#fb2c5d);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#fff;flex:none'>"+escHtml(initials)+"</div><div style='min-width:0'><b style='font-size:19px'>"+escHtml(d.user.name)+"</b> "+(d.user.verified?"<span class='sev sev-low'>✓ Email verified</span>":"")+"<br><span style='color:var(--muted)'>"+escHtml(d.user.email)+(since?" · Member since "+since:"")+"</span></div></div>";
-  const menu="<nav class='dash-menu' aria-label='Student dashboard menu'>"+
-    [["overview","🏠 Overview"],["courses","📚 My Courses"],["activity","📅 Daily Activity"],["profile","👤 Profile"]]
-    .map(t=>"<button type='button' data-tab='"+t[0]+"' class='"+(dashTab===t[0]?"active":"")+"'>"+t[1]+"</button>").join("")+"</nav>";
-  let body="";
-  const today=d.today||{}, totals=d.totals||{};
-  if(dashTab==="overview"){
-    body=(d.continue_learning?"<div class='finding'><b>▶️ Continue learning</b><p style='color:var(--muted)'>"+escHtml(d.continue_learning.course_title)+" ("+d.continue_learning.percent+"%)<br>Next: <b style='color:var(--text)'>"+escHtml(d.continue_learning.next_week)+" · "+escHtml(d.continue_learning.next_lesson)+"</b></p><button type='button' class='btn btn-primary' data-goto-courses='1'>Continue</button></div>":"")+
-    (d.streak_days?"<div class='finding'><b>🔥 "+d.streak_days+"-day learning streak</b><p style='color:var(--muted)'>Keep it up — roz thoda seekho, progress save hota rahega.</p></div>":"")+
-    ((d.announcements||[]).length?"<div class='finding'><b>📢 Announcements</b>"+d.announcements.map(a=>"<p style='color:var(--muted)'>• "+escHtml(a)+"</p>").join("")+"</div>":"")+
-    "<div class='finding'><b>📊 Your progress</b><p style='color:var(--muted)'>Today: <b style='color:var(--text)'>"+(today.lessons_completed||0)+" lesson(s) completed</b> · "+(today.watch_minutes||0)+" min watched<br>Total: "+(totals.lessons_completed||0)+" lesson(s) · "+(totals.watch_minutes||0)+" min watched — saved on your account.</p></div>"+
-    (d.courses.length?d.courses.map(c=>"<div class='finding'><b>"+escHtml(c.title)+"</b> — "+escHtml(c.status)+"<div class='progress-bar'><i style='width:"+c.percent+"%'></i></div>"+c.done+"/"+c.total+" classes complete ("+c.percent+"%)"+(c.percent===100?"<br><b>🏆 Certificate ready!</b> <button type='button' data-cert='"+escHtml(c.slug)+"'>Download Certificate</button>":"")+"</div>").join("")
-      :"<div class='finding'><b>📚 My Courses</b><p style='color:var(--muted)'>No course enrolled yet — request CCNA access below. Free courses are coming soon and will appear here automatically.</p></div>");
-  }else if(dashTab==="courses"){
-    body=d.courses.length?d.courses.map(c=>{
-      const approved=c.status==="approved";
-      return "<div class='finding'><b>"+escHtml(c.title)+"</b> — "+escHtml(c.status)+
-      "<div class='progress-bar'><i style='width:"+c.percent+"%'></i></div>"+c.done+"/"+c.total+" classes complete ("+c.percent+"%)"+
-      (approved?(c.lessons||[]).map(l=>"<div class='lesson-row"+(l.done?" done":"")+"'><span>"+(l.done?"✅":"▶️")+"</span><div class='grow'><b>"+escHtml(l.title)+"</b><small>"+escHtml(l.week)+(l.done?" · Watched & saved":"")+"</small></div>"+
-        (l.content_url?"<a class='btn btn-ghost' href='"+escHtml(l.content_url)+"' target='_blank' rel='noopener'>Watch ▶</a>":"")+
-        (l.done?"<button type='button' data-uncomplete='"+l.id+"'>Undo</button>":"<button type='button' data-complete='"+l.id+"'>Mark watched ✓</button>")+"</div>").join("")+
-        (c.percent===100?"<p><b>🏆 Course complete!</b> <button type='button' data-cert='"+escHtml(c.slug)+"'>Download Certificate</button></p>":"")
-        :(c.status==="rejected"?"<p style='color:var(--muted)'>❌ Enrollment was not approved. Contact Zohaib on Telegram @luffyempire77, then request access again below.</p>"
-          :"<p style='color:var(--muted)'>⏳ Payment verification pending. Send payment screenshot with your email on Telegram @luffyempire77 — classes unlock right after verification. Curriculum preview:</p>"+
-            (c.lessons||[]).map(l=>"<div class='lesson-row'><span>🔒</span><div class='grow'><b>"+escHtml(l.title)+"</b><small>"+escHtml(l.week)+"</small></div></div>").join("")))+"</div>";}).join("")
-      :"<div class='finding'><p style='color:var(--muted)'>No course enrolled yet — request CCNA access below.</p></div>";
-  }else if(dashTab==="activity"){
-    const rows=d.daily_activity||[], max=Math.max(1,...rows.map(r=>r.watch_minutes||0,(r.lessons_completed||0)*10));
-    body="<div class='finding'><b>📅 Daily activity (last 7 days)</b>"+
-      rows.map(r=>"<div class='activity-row'><span class='day'>"+escHtml(r.day)+"</span><span class='bar'><i style='width:"+Math.round(100*Math.max(r.watch_minutes||0,(r.lessons_completed||0)*10)/max)+"%'></i></span><span class='val'>"+(r.lessons_completed||0)+" lesson(s) · "+(r.watch_minutes||0)+" min</span></div>").join("")+
-      "<p style='color:var(--muted);margin-top:10px'>Har din kitni video dekhi, ye aapke account mein save hota hai.</p></div>";
-  }else{
-    body=profile+"<div class='finding'><b>👤 Account</b><p style='color:var(--muted)'>Email: "+escHtml(d.user.email)+"<br>Status: "+(d.user.verified?"✓ Email verified":"Not verified")+(since?"<br>Member since: "+since:"")+"<br><small>Certificate par yehi naam ayega jo profile mein hai.</small></p>"+
-    "<form id='profile-form' class='portal-form'><label>Full name<input type='text' id='profile-name' value='"+escHtml(d.user.name)+"' required minlength='2' maxlength='80'></label><button class='btn btn-primary' type='submit'>Save Profile</button></form></div>"+
-    "<div class='finding'><b>🔐 Change password</b><form id='changepw-form' class='portal-form' autocomplete='off'>"+
-    "<input type='password' id='cp-current' placeholder='Current password' required autocomplete='current-password'>"+
-    "<input type='password' id='cp-new' placeholder='New strong password (8–16)' required minlength='8' maxlength='16' autocomplete='new-password'>"+
-    "<button class='btn btn-primary' type='submit'>Change Password</button></form>"+
-    "<button type='button' class='btn btn-ghost' id='logout-all'>Logout from all devices</button></div>"+
-    (d.user.role==="admin"?"<div class='finding'><b>🛠️ Admin Panel</b><div id='admin-box'><p style='color:var(--muted)'>Loading enrollments, messages and reviews...</p></div></div>":"");
-  }
-  box.innerHTML=(dashTab==="profile"?"":profile)+menu+body;
-  box.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{dashTab=b.dataset.tab;renderDashboard();}));
-  box.querySelectorAll("[data-goto-courses]").forEach(b=>b.addEventListener("click",()=>{dashTab="courses";renderDashboard();}));
-  box.querySelectorAll("[data-cert]").forEach(b=>b.addEventListener("click",async()=>{
-    b.disabled=true;b.textContent="Preparing...";
-    try{const r=await fetch(API_BASE+"/api/me/certificate/"+b.dataset.cert,{headers:{"Authorization":"Bearer "+portalToken()}});
-      if(!r.ok) throw new Error("Certificate not ready yet");
-      const blob=await r.blob();const a=document.createElement("a");a.href=URL.createObjectURL(blob);
-      a.download="certificate-"+b.dataset.cert+".html";a.click();URL.revokeObjectURL(a.href);
-      setMsg("auth-msg","✅ Certificate downloaded — open it and Print / Save as PDF.");
-    }catch(err){setMsg("auth-msg",err.message,false);} b.disabled=false;b.textContent="Download Certificate";}));
-  box.querySelectorAll("[data-uncomplete]").forEach(b=>b.addEventListener("click",async()=>{
-    b.disabled=true;try{await api("/api/lessons/"+b.dataset.uncomplete+"/uncomplete",{method:"POST"});
-      setMsg("auth-msg","✅ Progress updated.");loadDashboard();}catch(err){b.disabled=false;setMsg("auth-msg",err.message,false);}}));
-  const pf=box.querySelector("#profile-form");
-  if(pf)pf.addEventListener("submit",async e=>{e.preventDefault();busy(pf,true,"Saving...");
-    try{const r=await api("/api/me",{method:"PATCH",body:JSON.stringify({name:document.getElementById("profile-name").value})});
-      setMsg("auth-msg","✅ "+r.message);dashData=null;loadDashboard();}
-    catch(err){setMsg("auth-msg",err.message,false);}busy(pf,false);});
-  const cf=box.querySelector("#changepw-form");
-  if(cf)cf.addEventListener("submit",async e=>{e.preventDefault();
-    if(!pwStrong(document.getElementById("cp-new").value)){setMsg("auth-msg",PW_ERR,false);return;}
-    busy(cf,true,"Changing...");
-    try{const r=await api("/api/me/change-password",{method:"POST",body:JSON.stringify({
-      current_password:document.getElementById("cp-current").value,new_password:document.getElementById("cp-new").value})});
-      localStorage.setItem("portal_token",r.token);setMsg("auth-msg","✅ "+r.message);cf.reset();}
-    catch(err){setMsg("auth-msg",err.message,false);}busy(cf,false);});
-  const la=box.querySelector("#logout-all");
-  if(la)la.addEventListener("click",async()=>{try{await api("/api/me/logout-all",{method:"POST"});}catch(e){}
-    localStorage.removeItem("portal_token");dashData=null;showForm("login-form");
-    document.getElementById("logout-btn").style.display="none";
-    box.innerHTML="<p style='color:var(--muted)'>Logged out from all devices. Login again to continue.</p>";});
-  if(d.user.role==="admin"&&dashTab==="profile")loadAdmin();
-  box.querySelectorAll("[data-complete]").forEach(b=>b.addEventListener("click",async()=>{
-    const row=b.closest(".lesson-row"); b.disabled=true; b.textContent="✅ Watched";
-    if(row)row.classList.add("done"); /* optimistic UI, rolled back on error */
-    try{await api("/api/lessons/"+b.dataset.complete+"/watch",{method:"POST",body:JSON.stringify({seconds:0,completed:true})});
-      setMsg("auth-msg","✅ Progress saved to your account."); loadDashboard();
-    }catch(err){b.disabled=false;b.textContent="Mark watched ✓";if(row)row.classList.remove("done");setMsg("auth-msg",err.message,false);}
-  }));
-}
-async function loadAdmin(){
-  const box=document.getElementById("admin-box"); if(!box)return;
-  try{
-    const [enr,msgs,revs]=await Promise.all([api("/api/admin/enrollments"),api("/api/admin/messages"),api("/api/admin/reviews")]);
-    box.innerHTML="<b>Enrollments</b>"+(enr.length?enr.map(e=>"<div class='lesson-row'><div class='grow'><b>"+escHtml(e.name)+"</b><small>"+escHtml(e.email)+" · "+escHtml(e.title)+" · "+escHtml(e.status)+"</small></div>"+
-      (e.status!=="approved"?"<button type='button' data-enr='"+e.id+"' data-st='approved'>Approve</button>":"")+
-      (e.status!=="rejected"?"<button type='button' data-enr='"+e.id+"' data-st='rejected'>Reject</button>":"")+"</div>").join(""):"<p style='color:var(--muted)'>No enrollments yet.</p>")+
-      "<b>Messages</b>"+(msgs.length?msgs.slice(0,10).map(m=>"<div class='lesson-row'><div class='grow'><b>"+escHtml(m.name)+"</b><small>"+escHtml(m.email)+" · "+escHtml(m.subject||"")+"</small><p>"+escHtml(m.body)+"</p></div></div>").join(""):"<p style='color:var(--muted)'>No messages.</p>")+
-      "<b>Reviews</b>"+(revs.length?revs.map(r=>"<div class='lesson-row'><div class='grow'><b>"+escHtml(r.name)+" "+"★".repeat(r.rating)+"</b><small>"+escHtml(r.status)+"</small><p>"+escHtml(r.body)+"</p></div>"+
-      (r.status!=="approved"?"<button type='button' data-rev='"+r.id+"' data-st='approved'>Approve</button>":"")+
-      (r.status!=="rejected"?"<button type='button' data-rev='"+r.id+"' data-st='rejected'>Reject</button>":"")+"</div>").join(""):"<p style='color:var(--muted)'>No reviews.</p>");
-    box.querySelectorAll("[data-enr]").forEach(b=>b.addEventListener("click",async()=>{b.disabled=true;
-      try{await api("/api/admin/enrollments/"+b.dataset.enr,{method:"POST",body:JSON.stringify({status:b.dataset.st})});
-        setMsg("auth-msg","✅ Enrollment "+b.dataset.st+".");loadAdmin();}catch(err){setMsg("auth-msg",err.message,false);b.disabled=false;}}));
-    box.querySelectorAll("[data-rev]").forEach(b=>b.addEventListener("click",async()=>{b.disabled=true;
-      try{await api("/api/admin/reviews/"+b.dataset.rev,{method:"POST",body:JSON.stringify({status:b.dataset.st})});
-        setMsg("auth-msg","✅ Review "+b.dataset.st+".");loadAdmin();loadReviews();}catch(err){setMsg("auth-msg",err.message,false);b.disabled=false;}}));
-  }catch(err){box.innerHTML="<p style='color:var(--muted)'>Admin data load nahi hua: "+escHtml(err.message)+"</p>";}
-}
-function showForm(id){["login-form","signup-form","verify-form","forgot-form","reset-form"].forEach(f=>{
-  document.getElementById(f).style.display=(f===id?"flex":"none");});}
-document.getElementById("show-signup").addEventListener("click",e=>{e.preventDefault();showForm("signup-form");});
-document.querySelectorAll(".show-login").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();showForm("login-form");}));
-document.getElementById("show-forgot").addEventListener("click",e=>{e.preventDefault();showForm("forgot-form");});
-document.getElementById("logout-btn").addEventListener("click",()=>{
-  localStorage.removeItem("portal_token");dashData=null;showForm("login-form");
-  document.getElementById("logout-btn").style.display="none";
-  document.getElementById("dashboard").innerHTML="<p style='color:var(--muted)'>Logged out. Login to see your profile and courses.</p>";
-  setMsg("auth-msg","Logged out successfully.");});
-document.getElementById("login-form").addEventListener("submit",async e=>{e.preventDefault();busy(e.target,true,"Logging in...");
-  const em=document.getElementById("login-email").value;
-  try{const d=await api("/api/auth/login",{method:"POST",body:JSON.stringify({
-    email:em,password:document.getElementById("login-password").value})});
-    localStorage.setItem("portal_token",d.token); clearAuthFields(); setMsg("auth-msg","Welcome back, "+d.user.name+"! Your dashboard is open below."); dashData=null; loadDashboard();
-  }catch(err){ if(err.status===403){document.getElementById("verify-email").value=em;showForm("verify-form");
-      setMsg("auth-msg","📧 "+err.message+" Code na mile to Resend code dabao (spam folder bhi check karo).",false);}
-    else setMsg("auth-msg", err.message==="Failed to fetch"?OFFLINE_MSG:err.message,false); }
-  busy(e.target,false);});
 /* Strong password policy: 8-16, upper, lower, number, special (2026-12-31) */
-function pwRules(pw){return {len:pw.length>=8&&pw.length<=16,upper:/[A-Z]/.test(pw),
-  lower:/[a-z]/.test(pw),num:/[0-9]/.test(pw),special:/[^A-Za-z0-9]/.test(pw)};}
-function pwStrong(pw){const r=pwRules(pw);return Object.keys(r).every(k=>r[k]);}
-function bindPwCheck(inputId,listId){const inp=document.getElementById(inputId),list=document.getElementById(listId);
-  if(!inp||!list)return; const update=()=>{const r=pwRules(inp.value);
-    list.querySelectorAll("li").forEach(li=>li.classList.toggle("ok",!!r[li.dataset.rule]));};
-  inp.addEventListener("input",update); update();}
-bindPwCheck("signup-password","signup-pw-check"); bindPwCheck("reset-password","reset-pw-check");
-const PW_ERR="Password is too weak — use 8–16 characters with one uppercase letter, one lowercase letter, one number and one special character (@ # $ !).";
-document.getElementById("signup-form").addEventListener("submit",async e=>{e.preventDefault();
-  if(!pwStrong(document.getElementById("signup-password").value)){setMsg("auth-msg",PW_ERR,false);return;}
-  if(document.getElementById("signup-password").value!==document.getElementById("signup-confirm").value){
-    setMsg("auth-msg","Passwords do not match — dono jagah same password likho.",false);return;}
-  busy(e.target,true,"Creating account...");
-  try{const d=await api("/api/auth/signup",{method:"POST",body:JSON.stringify({
-    name:document.getElementById("signup-name").value,email:document.getElementById("signup-email").value,
-    password:document.getElementById("signup-password").value})});
-    document.getElementById("verify-email").value=d.email; showForm("verify-form"); setMsg("auth-msg",d.message);
-  }catch(err){ setMsg("auth-msg", err.message==="Failed to fetch"?OFFLINE_MSG:err.message,false); } busy(e.target,false);});
-document.getElementById("verify-form").addEventListener("submit",async e=>{e.preventDefault();busy(e.target,true,"Verifying...");
-  try{const d=await api("/api/auth/verify",{method:"POST",body:JSON.stringify({
-    email:document.getElementById("verify-email").value,code:document.getElementById("verify-code").value})});
-    localStorage.removeItem("portal_token"); clearAuthFields(); showForm("login-form");
-    setMsg("auth-msg","✅ "+d.message);
-  }catch(err){ setMsg("auth-msg",err.message,false); } busy(e.target,false);});
-document.getElementById("resend-code").addEventListener("click",async()=>{
-  try{const d=await api("/api/auth/resend",{method:"POST",body:JSON.stringify({
-    email:document.getElementById("verify-email").value})}); setMsg("auth-msg",d.message);
-  }catch(err){ setMsg("auth-msg",err.message); }});
-document.getElementById("resend-reset").addEventListener("click",async()=>{
-  try{const d=await api("/api/auth/forgot",{method:"POST",body:JSON.stringify({
-    email:document.getElementById("reset-email").value})}); setMsg("auth-msg",d.message);
-  }catch(err){ setMsg("auth-msg",err.message,false); }});
-document.getElementById("forgot-form").addEventListener("submit",async e=>{e.preventDefault();busy(e.target,true,"Sending...");
-  try{const em=document.getElementById("forgot-email").value;
-    const d=await api("/api/auth/forgot",{method:"POST",body:JSON.stringify({email:em})});
-    document.getElementById("reset-email").value=em; showForm("reset-form"); setMsg("auth-msg",d.message);
-  }catch(err){ setMsg("auth-msg",err.message,false); } busy(e.target,false);});
-document.getElementById("reset-form").addEventListener("submit",async e=>{e.preventDefault();busy(e.target,true,"Updating...");
-  if(!pwStrong(document.getElementById("reset-password").value)){setMsg("auth-msg",PW_ERR,false);busy(e.target,false);return;}
-  try{const d=await api("/api/auth/reset",{method:"POST",body:JSON.stringify({
-    email:document.getElementById("reset-email").value,code:document.getElementById("reset-code").value,
-    password:document.getElementById("reset-password").value})});
-    localStorage.removeItem("portal_token"); clearAuthFields(); showForm("login-form");
-    setMsg("auth-msg","✅ "+d.message);
-  }catch(err){ setMsg("auth-msg",err.message,false); } busy(e.target,false);});
-document.getElementById("enroll-ccna").addEventListener("click",async e=>{
-  if(!portalToken()){setMsg("auth-msg","Please login or create a free account first.",false);showForm("login-form");return;}
-  e.target.disabled=true;const old=e.target.textContent;e.target.textContent="Please wait...";
-  try{const d=await api("/api/courses/ccna-complete/enroll",{method:"POST"}); setMsg("auth-msg",d.message); dashData=null; loadDashboard();
-  }catch(err){ setMsg("auth-msg", err.message==="Failed to fetch"?OFFLINE_MSG:err.message,false); }
-  e.target.disabled=false;e.target.textContent=old;});
 function escHtml(v){return String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 document.getElementById("scan-form").addEventListener("submit",async e=>{e.preventDefault();busy(e.target,true,"Scanning...");
   const box=document.getElementById("scan-result"); box.innerHTML="<p>🛡️ Scanning... checking headers, TLS, redirects and scripts.</p>";
@@ -1090,7 +852,7 @@ async function loadReviews(){
   }catch(e){/* offline: keep placeholder */}
 }
 document.getElementById("review-form").addEventListener("submit",async e=>{e.preventDefault();busy(e.target,true,"Sending...");
-  if(!portalToken()){setMsg("review-msg","Please login first to write a review.",false);busy(e.target,false);return;}
+  if(!portalToken()){setMsg("review-msg","Please login first on the Student Portal page to write a review.",false);busy(e.target,false);return;}
   try{const d=await api("/api/reviews",{method:"POST",body:JSON.stringify({
     rating:+document.getElementById("review-rating").value,body:document.getElementById("review-body").value})});
     setMsg("review-msg",d.message); e.target.reset();
@@ -1106,7 +868,7 @@ document.getElementById("newsletter-form").addEventListener("submit",async e=>{e
     email:document.getElementById("newsletter-email").value})});
     setMsg("newsletter-msg",d.message); e.target.reset();
   }catch(err){ setMsg("newsletter-msg", err.message==="Failed to fetch"?OFFLINE_MSG:err.message,false); } busy(e.target,false);});
-loadDashboard(); loadReviews();
+loadReviews();
 </script>
 </body>
 </html>
