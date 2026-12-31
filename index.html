@@ -341,13 +341,17 @@ html,body{overflow-x:clip}
     transition:opacity .4s ease,transform .4s ease}
   .reveal.in{opacity:1;transform:none;filter:none;transition:opacity .4s ease,transform .4s ease}
   .reveal.in .card,.reveal.in .step{animation:none}
-  #particles{display:none}
-  body:before{animation:none;inset:0}
+  /* Background animation ON on phone too (Zohaib, 2026-12-31), optimized:
+     particles canvas with few nodes + no shadowBlur + 30fps (JS below),
+     gradient drift + glow + badge float + title shine restored.
+     Only backdrop-blur stays off (invisible cost, main jank source). */
+  #particles{display:block;opacity:.85}
+  body:before{animation:drift 26s ease-in-out infinite alternate;inset:-18%;will-change:transform}
   .card,.jcard,.badge,.modal-bg,.navlinks{backdrop-filter:none;-webkit-backdrop-filter:none}
-  .card{box-shadow:0 8px 22px rgba(0,0,0,.35)}
-  .badges .badge{animation:none}
-  .hero h1 .grad{filter:none;animation:none}
-  .sec-head h2{text-shadow:none}
+  .card{box-shadow:0 8px 22px rgba(0,0,0,.35),0 0 18px rgba(56,189,248,.10)}
+  .badges .badge{animation:floaty 5s ease-in-out infinite}
+  .hero h1 .grad{filter:none;animation:shine 6s linear infinite}
+  .sec-head h2{text-shadow:0 0 18px rgba(56,189,248,.30)}
   header{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(7,10,24,.96)}
   .svc:hover,.jcard:hover,.soc:hover,.btn:hover{transform:none}
 }
@@ -658,23 +662,49 @@ else if(!e.isIntersecting){el.dataset.from=(e.boundingClientRect.top>0?'bottom':
 els.forEach(function(el){io.observe(el)});})();
 
 
-const cv=document.getElementById('particles');const cx=(innerWidth>900&&cv)?cv.getContext('2d'):null;let W,H,nodes=[];
-function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;
- const n=Math.min(110,Math.floor(W*H/16000));nodes=[];
- const cols=['56,189,248','251,44,93','129,140,248'];
- for(let i=0;i<n;i++)nodes.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45,r:Math.random()*1.9+.8,c:cols[i%3]});
-}
-if(cx){rs();addEventListener('resize',rs);}
-let mx=-999,my=-999;addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
-(function loop(){if(!cx)return;cx.clearRect(0,0,W,H);
- for(const p of nodes){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
- for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
-  const a=nodes[i],b=nodes[j],dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;
-  if(d<150*150){const al=(1-Math.sqrt(d)/150)*.34;cx.strokeStyle=`rgba(96,150,255,${al})`;cx.lineWidth=1;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
- for(const p of nodes){const dx=p.x-mx,dy=p.y-my,d=Math.sqrt(dx*dx+dy*dy);
-  if(d<170){cx.strokeStyle=`rgba(251,44,93,${(1-d/170)*.55})`;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(mx,my);cx.stroke()}
-  cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fillStyle=`rgba(${p.c},.9)`;cx.shadowBlur=13;cx.shadowColor=`rgba(${p.c},.95)`;cx.fill();cx.shadowBlur=0}
- requestAnimationFrame(loop)})();
+/* Particles/network background — ON on phone, tablet and desktop (Zohaib,
+   2026-12-31), optimized so scroll stays smooth: few nodes on small screens,
+   DPR capped, 30fps on phone, no shadowBlur on phone, link lines paused
+   while scrolling, paused when tab hidden, transform/canvas only. */
+(function(){var cv=document.getElementById('particles');if(!cv)return;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var cx=cv.getContext('2d');var W=0,H=0,nodes=[],mx=-999,my=-999,scrolling=false,scrollT=0,last=0,raf=0;
+var fine=matchMedia('(pointer:fine)').matches;
+function profile(){var w=innerWidth;
+ if(w<=640)return{n:34,link:96,fps:30,dpr:1,glow:false};
+ if(w<=900)return{n:52,link:115,fps:30,dpr:1.25,glow:false};
+ return{n:90,link:150,fps:60,dpr:1.5,glow:true};}
+var P=profile();
+function rs(){P=profile();var d=Math.min(devicePixelRatio||1,P.dpr);
+ W=innerWidth;H=innerHeight;cv.width=Math.round(W*d);cv.height=Math.round(H*d);
+ cv.style.width=W+'px';cv.style.height=H+'px';cx.setTransform(d,0,0,d,0,0);
+ var cols=['56,189,248','251,44,93','129,140,248'];nodes=[];
+ for(var i=0;i<P.n;i++)nodes.push({x:Math.random()*W,y:Math.random()*H,
+  vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:Math.random()*1.8+.8,c:cols[i%3]});}
+var rsT;addEventListener('resize',function(){clearTimeout(rsT);rsT=setTimeout(rs,180)});
+addEventListener('scroll',function(){scrolling=true;clearTimeout(scrollT);
+ scrollT=setTimeout(function(){scrolling=false},140)},{passive:true});
+if(fine)addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY},{passive:true});
+function frame(t){raf=requestAnimationFrame(frame);
+ if(document.hidden)return;
+ if(t-last<1000/P.fps)return;last=t;
+ cx.clearRect(0,0,W,H);
+ for(var i=0;i<nodes.length;i++){var p=nodes[i];p.x+=p.vx;p.y+=p.vy;
+  if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+ if(!scrolling){ /* link lines are the costly part: skip mid-scroll */
+  for(var a=0;a<nodes.length;a++)for(var b=a+1;b<nodes.length;b++){
+   var A=nodes[a],B=nodes[b],dx=A.x-B.x,dy=A.y-B.y,d2=dx*dx+dy*dy;
+   if(d2<P.link*P.link){var al=(1-Math.sqrt(d2)/P.link)*.32;
+    cx.strokeStyle='rgba(96,150,255,'+al+')';cx.lineWidth=1;
+    cx.beginPath();cx.moveTo(A.x,A.y);cx.lineTo(B.x,B.y);cx.stroke()}}}
+ for(var j=0;j<nodes.length;j++){var q=nodes[j];
+  if(fine){var ddx=q.x-mx,ddy=q.y-my,dd=Math.sqrt(ddx*ddx+ddy*ddy);
+   if(dd<170){cx.strokeStyle='rgba(251,44,93,'+((1-dd/170)*.55)+')';
+    cx.beginPath();cx.moveTo(q.x,q.y);cx.lineTo(mx,my);cx.stroke()}}
+  cx.beginPath();cx.arc(q.x,q.y,q.r,0,7);cx.fillStyle='rgba('+q.c+',.9)';
+  if(P.glow){cx.shadowBlur=13;cx.shadowColor='rgba('+q.c+',.95)';cx.fill();cx.shadowBlur=0}
+  else cx.fill();}}
+rs();raf=requestAnimationFrame(frame);})();
 // typing terminal
 const lines=[['nmap -sV network.local','✓ 0 critical vulnerabilities found'],['shellhunt scan ./website','✓ Scan complete — no web shells detected'],['whoami','zohaib — network engineer & defender']];
 const typed=document.getElementById('typed'),out=document.getElementById('term-out');let li=0;
