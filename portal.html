@@ -404,7 +404,7 @@ catch(err){setMsg("app-msg",err.message,false)}busy(cf,false)};
 const lo=document.getElementById("logout-profile");if(lo)lo.onclick=logout;
 const la=document.getElementById("logout-all");
 if(la)la.onclick=async()=>{try{await api("/api/me/logout-all",{method:"POST"})}catch(e){}
-localStorage.removeItem("portal_token");dashData=null;showAuth("Logged out from all devices. Login again to continue.",true)}}
+localStorage.removeItem("portal_token");dashData=null;showAuth("Logged out from all devices. Login again to continue.",true)}
 const af=document.getElementById("avatar-file");
 if(af)af.onchange=()=>{const file=af.files[0];if(!file)return;
 if(!file.type.startsWith("image/")){setMsg("app-msg","Please choose an image file (JPG, PNG or WebP).",false);return}
@@ -431,7 +431,7 @@ catch(err){setMsg("app-msg",err.message,false);ar.disabled=false}};
 box.querySelectorAll("[data-avatar-style]").forEach(b=>b.onclick=async()=>{b.disabled=true;
 try{await api("/api/me/avatar",{method:"PUT",body:JSON.stringify({style:b.dataset.avatarStyle})});
 setMsg("app-msg","✅ Avatar updated.",true);dashData=null;loadDashboard()}
-catch(err){setMsg("app-msg",err.message,false);b.disabled=false}});
+catch(err){setMsg("app-msg",err.message,false);b.disabled=false}})}
 async function enroll(btn){btn.disabled=true;const old=btn.textContent;btn.textContent="Please wait...";
 try{const d=await api("/api/courses/ccna-complete/enroll",{method:"POST"});
 setMsg("app-msg",d.message,true);dashData=null;loadDashboard()}
