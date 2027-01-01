@@ -516,7 +516,7 @@ html,body{overflow-x:clip}
 <div class="course-grid">
 <div class="card locked-course reveal"><span class="lock">🔒</span><span class="lvl">Networking</span>
 <h3>CCNA Complete Course</h3><p>Basic to advance networking with practical EVE-NG labs — new classes uploaded regularly.</p>
-<div class="course-stats"><span>📅 Week 1–4</span><span>🎬 12 Classes</span><span>⏱️ 22+ Hours</span></div>
+<div class="course-stats"><span>📅 Week 1–5</span><span>🎬 15 Classes</span><span>⏱️ 29+ Hours</span></div>
 <div class="price">$50 <span class="pkr-rate" data-usd="50"></span></div>
 <div class="course-actions"><button class="btn btn-weeks" onclick="openCourseWeeks('ccna')">📚 View Week-wise Classes</button>
 <button class="btn btn-primary" onclick="openCourse('CCNA Complete Course — $50')">🔐 Enroll Now</button></div></div>
@@ -742,7 +742,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')bg.classList.remove('open')})
 const PAYMENT={easypaisa:'',jazzcash:'',binancePayId:'',usdtAddress:'',usdtNetwork:'TRC20 / BEP20',btcAddress:''};
 fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json()).then(d=>{const pkr=d&&d.rates&&d.rates.PKR;if(!pkr)return;document.querySelectorAll('.pkr-rate').forEach(el=>{const usd=parseFloat(el.dataset.usd);el.textContent='≈ Rs. '+Math.round(usd*pkr).toLocaleString('en-PK')+' (live rate)';});}).catch(()=>{});
 const COURSE_WEEKS={
-ccna:{title:'CCNA Complete Course',kicker:'Week-wise Classes · Week 1–4 · 12 Classes · 22+ Hours',weeks:[
+ccna:{title:'CCNA Complete Course',kicker:'Week-wise Classes · Week 1–5 · 15 Classes · 29+ Hours',weeks:[
 ['Week 1',[
 ['Class 1 — Introduction','Course introduction, career opportunities and topics preview.'],
 ['Class 2 — Course Explanation','Networking fundamentals, Ethernet cables Cat5–Cat8, straight vs crossover cable, OSI model 7 layers.']]],
@@ -758,7 +758,11 @@ ccna:{title:'CCNA Complete Course',kicker:'Week-wise Classes · Week 1–4 · 12
 ['Week 4',[
 ['Class 1 — OSPF Areas and Routing Algorithms','OSPF Area 0/1/2 design, RIP Bellman-Ford, OSPF SPF and EIGRP DUAL compared.'],
 ['Class 2 — Route Redistribution Lab and VLAN Introduction','EVE-NG redistribution lab, route verification, Ethernet speeds and VLAN introduction.'],
-['Class 3 — Switching Lab, VLANs and SVI Configuration','Core/distribution/access switching lab, VLANs and SVI configuration.']]]
+['Class 3 — Switching Lab, VLANs and SVI Configuration','Core/distribution/access switching lab, VLANs and SVI configuration.']]],
+['Week 5',[
+['Class 1 — Spanning Tree Rapid-PVST, Root Bridge and DHCP Server Lab','EVE-NG core switching topology, Rapid-PVST root bridge priority for VLANs 10–70, SSH and Windows DHCP server scopes for VLAN 10 and 20.'],
+['Class 2 — NAT and PAT, Private vs Public IP and Internet Connectivity Lab','NAT/PAT concepts, private IP ranges, default route and gateway of last resort, DNS and internet ping verification.'],
+['Class 3 — Fortinet FortiGate Firewall Lab, Inter-VLAN Policy and NAT','FortiGate firewall in EVE-NG, VTP and VLANs 10/20/30, DMZ, inter-VLAN firewall policy and NAT to the internet.']]]
 ]},
 ceh:{title:'CEH Ethical Hacking Course',kicker:'Course Topics · Practical Labs · Legal & Safe',weeks:[
 ['What you will learn',[
