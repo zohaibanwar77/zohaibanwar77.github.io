@@ -1,7 +1,7 @@
 // Zohaib Anwar portfolio service worker — safe network-first.
 // Pages always try the network first, so visitors never get a stale
 // portfolio; the cache is only an offline fallback.
-var CACHE = 'zohaib-portfolio-v1';
+var CACHE = 'zohaib-portfolio-v2';
 var CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE); }).catch(function () {}));

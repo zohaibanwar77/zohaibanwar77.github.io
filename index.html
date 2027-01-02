@@ -3,6 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>/* App hamesha hero/top se khule (Zohaib video 2027-01-02): browser ki
+   scroll restoration band; installed PWA mein purana #contact hash bhi saaf.
+   Aam browser mein shared deep-link (#courses) kaam karta rahega. */
+try{history.scrollRestoration='manual'}catch(e){}
+(function(){var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ if(standalone&&location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+ if(standalone||!location.hash){scrollTo(0,0);
+  addEventListener('DOMContentLoaded',function(){scrollTo(0,0)});
+  addEventListener('pageshow',function(e){if(e.persisted)scrollTo(0,0)});}})();</script>
 <meta name="theme-color" content="#070a18">
 <link rel="preconnect" href="https://zohaib-anwar-backend.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://raw.githubusercontent.com">
@@ -29,7 +38,6 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Zohaib Anwar — Network Engineer & Cybersecurity Professional">
 <meta name="twitter:description" content="CCNA & CCNP · CEH · Creator of ShellHunt-Pro · Website hack cleanup & hardening">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 5 L88 20 V48 C88 72 71 88 50 96 C29 88 12 72 12 48 V20 Z' fill='%230ea5b7'/%3E%3Ctext x='50' y='62' font-size='42' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EZ%3C/text%3E%3C/svg%3E">
 <style>
 :root{--bg:#070a18;--bg2:#0a0f26;--card:rgba(18,24,52,.72);--line:rgba(96,140,255,.28);--text:#eef2ff;--muted:#a9b8dd;--accent:#38bdf8;--accent2:#fb2c5d;--radius:18px}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -1070,10 +1078,10 @@ html{overflow-anchor:none!important;scrollbar-gutter:stable}
 .reveal .card,.reveal .step,.badges .badge{animation:none!important}
 body:before{animation:none!important}
 #particles{opacity:.55}
-#sh-ai-btn{position:fixed;right:18px;bottom:18px;z-index:9999;width:62px;height:62px;border-radius:50%;border:2px solid rgba(125,211,252,.8);background:radial-gradient(circle at 35% 30%,#1e3a8a,#0a0f26 70%);box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 22px rgba(56,189,248,.45);cursor:pointer;display:grid;place-items:center;padding:0;animation:shAiFloat 3.2s ease-in-out infinite}
+#sh-ai-btn{position:fixed;right:18px;bottom:18px;z-index:9999;width:62px;height:62px;border-radius:50%;border:2px solid rgba(125,211,252,.8);background:radial-gradient(circle at 35% 30%,#1e3a8a,#0a0f26 70%);box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 22px rgba(56,189,248,.45);cursor:pointer;display:grid;place-items:center;padding:0;transition:box-shadow .25s ease,transform .25s ease}
 @keyframes shAiFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-#sh-ai-btn:hover{animation-play-state:paused;box-shadow:0 14px 34px rgba(0,0,0,.6),0 0 30px rgba(56,189,248,.65)}
-#sh-ai-btn[aria-expanded="true"]{animation-play-state:paused}
+#sh-ai-btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(0,0,0,.6),0 0 30px rgba(56,189,248,.65)}
+#sh-ai-btn[aria-expanded="true"]{transform:none}
 #sh-ai-btn .ai-badge{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);white-space:nowrap;background:linear-gradient(90deg,#2563eb,#e11d48);color:#fff;font-size:11px;font-weight:800;letter-spacing:.04em;padding:4px 11px;border-radius:999px;border:2px solid #0a0f26;box-shadow:0 4px 14px rgba(0,0,0,.5);pointer-events:none;z-index:2;transition:opacity .2s}
 #sh-ai-btn[aria-expanded="true"] .ai-badge{opacity:0}
 @media(prefers-reduced-motion:reduce){#sh-ai-btn{animation:none}}
@@ -1115,7 +1123,24 @@ img{max-width:100%;height:auto}
 @media(max-width:1024px){.wrap{padding:0 20px}.hero{padding:140px 0 80px}}
 @media(max-width:768px){.wrap{padding:0 16px}.hero{padding:120px 0 64px}h2{font-size:clamp(1.6rem,6vw,2.2rem)}}
 @media(max-width:480px){.wrap{padding:0 14px}.hero h1{font-size:clamp(2rem,11vw,2.6rem)}}
-@media(hover:none){*{animation-duration:.01ms!important;transition-duration:.15s!important}.reveal,.reveal.in{transition-duration:.65s!important}}
+@media(hover:none){.svc:hover,.jcard:hover,.soc:hover,.btn:hover{transform:none}}
+/* === Ghost/vibration fix (Zohaib videos 2027-01-02) ===
+   Wajah: (a) hover:none par * animation-duration:.01ms har animation ko
+   vibration bana deta tha (AI bubble). (b) Scroll ghosting: translucent
+   cards + backdrop-blur + particles + lambi reveal transition phone GPU
+   par purana text peeche chhor dete thay.
+   Fix: animation rehti hai (halki slide+fade), lekin cards zyada solid,
+   blur band chhoti screens par, reveal chhota/teiz, particles halke. */
+#sh-ai-btn{animation:none!important}
+@media(max-width:1024px){
+ .card,.jcard,.badge,.modal-bg,.navlinks,header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ header{background:rgba(7,10,24,.97)!important}
+ .card{background:rgba(16,22,48,.94)!important}
+ .jcard{background:rgba(16,22,48,.94)!important}
+ #particles{opacity:.35!important}
+ .reveal,.reveal[data-slide="left"],.reveal[data-slide="right"],.reveal[data-slide="zoom"],.reveal[data-from="top"]{transform:translateY(18px)!important;transition:opacity .45s ease,transform .55s cubic-bezier(.16,1,.3,1)!important}
+ .reveal.in{transform:none!important}
+}
 
 /* === Task B (2027-01-02): one primary CTA, proof strip, stable slides, AI label === */
 .hero-cta{margin-top:6px}.hero-cta .btn-primary{font-size:1.05rem;padding:16px 34px}
