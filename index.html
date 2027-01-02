@@ -379,20 +379,13 @@ html,body{overflow-x:clip}
 <link rel="preconnect" href="https://zohaib-anwar-backend.onrender.com" crossorigin>
 <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
 <style>
-/* Glitch fix 2027-01-02: section khud upar-neechay + ghost text.
-   Wajah: replay observer kinare par bar bar .in on/off karta tha, bara
-   translate jump lagta tha. Ab: chhota slide, hysteresis (JS), koi blur/
-   rotate/scale nahi, scroll anchoring off taake page khud na hile. */
+/* Glitch fix v2 2027-01-02: slide transform bilkul band, sirf halka fade
+   ek dafa. Replay toggle nahi, page khud upar-neechay nahi hoga. */
 html{overflow-anchor:none}
 .reveal,.reveal[data-slide="left"],.reveal[data-slide="right"],.reveal[data-slide="zoom"]{
-  transform:translateY(calc(var(--sy,1)*22px));filter:none;opacity:0;
-  transition:opacity .45s ease,transform .55s cubic-bezier(.16,1,.3,1);
-  backface-visibility:hidden}
-.reveal.in{opacity:1;transform:none;filter:none;
-  transition:opacity .5s ease var(--d,0ms),transform .6s cubic-bezier(.16,1,.3,1) var(--d,0ms)}
+  transform:none;filter:none;opacity:0;transition:opacity .5s ease}
+.reveal.in{opacity:1;transform:none;filter:none;transition:opacity .55s ease var(--d,0ms)}
 .reveal.in .card,.reveal.in .step{animation:none}
-@media(max-width:900px){
- .reveal,.reveal[data-slide="left"],.reveal[data-slide="right"],.reveal[data-slide="zoom"]{transform:translateY(calc(var(--sy,1)*16px))}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important;transition:none!important}}
 </style>
 </head>
@@ -679,10 +672,8 @@ if(reduced||!('IntersectionObserver' in window)){els.forEach(function(e){e.class
 /* hysteresis: .in sirf tab hate jab element poora screen se bahir ho
    (120px margin) — kinare par toggle/jump/ghost nahi hoga */
 var io1=new IntersectionObserver(function(es){es.forEach(function(e){
-var r=e.boundingClientRect;
-if(e.isIntersecting){e.target.classList.add('in')}
-else if(r.bottom<-120||r.top>innerHeight+120){e.target.dataset.from=(r.top<0?'top':'bottom');e.target.classList.remove('in')}})},{threshold:0,rootMargin:'120px 0px 120px 0px'});
-els.forEach(function(el){io1.observe(el)});})();
+if(e.isIntersecting){e.target.classList.add('in');io1.unobserve(e.target)}})},{threshold:0,rootMargin:'0px 0px -4% 0px'});
+els.forEach(function(el){io1.observe(el)});setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},2500);})();
 
 
 /* Particles/network background — ON on phone, tablet and desktop (Zohaib,
