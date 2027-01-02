@@ -823,7 +823,7 @@ var FREE_CATEGORIES=["All","Free Courses","Networking & CCNA","Cybersecurity & C
   grid.innerHTML=items.map(function(r){
    return '<article class="book" tabindex="0" role="link" data-read-url="'+esc(r.url)+'" title="Click to read: '+esc(r.title)+'" aria-label="Read '+esc(r.title)+'"><div class="book-cover" style="background:'+esc(r.hue||'linear-gradient(135deg,#2563eb,#fb2c5d)')+'"><span>'+esc(r.icon||'📚')+'</span><span class="free-badge">FREE</span></div>'
     +'<div class="book-body"><h3>'+esc(r.title)+'</h3><div class="author">'+esc(r.author||r.category)+'</div><p>'+esc(r.description)+'</p>'
-    +'<div class="book-actions"><a href="'+esc(r.url)+'" target="_blank" rel="noopener">📖 Read</a>'
+    +'<div class="book-actions"><a href="'+esc(r.url)+'">📖 Read</a>'
     +(r.download?(r.download.indexOf('http')===0?'<a class="dl" href="'+esc(r.download)+'" target="_blank" rel="noopener">⬇ Download</a>':'<a class="dl" href="#" onclick="downloadBookPdf(\''+esc(r.download.split('/').pop().replace('.pdf',''))+'\');return false">⬇ PDF</a>'):'')
     +'</div></div></article>';
   }).join("");
@@ -832,7 +832,7 @@ var FREE_CATEGORIES=["All","Free Courses","Networking & CCNA","Cybersecurity & C
    else empty.style.display=FREE_RESOURCES.length?'none':'';
   }
  }
- function openBook(card){var u=card&&card.getAttribute('data-read-url');if(u)window.open(u,'_blank','noopener')}
+ function openBook(card){var u=card&&card.getAttribute('data-read-url');if(u)window.location.href=u}
  grid.addEventListener('click',function(e){
   if(e.target.closest('.book-actions a.dl'))return;
   if(e.target.closest('.book-actions a'))return;
