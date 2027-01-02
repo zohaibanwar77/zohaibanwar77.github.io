@@ -998,6 +998,8 @@ function openCourse(name){
 /* ===== Student Portal + Scan Demo (backend API) =====
    DEPLOYMENT: replace API_BASE below with the deployed backend URL (one line). */
 const API_BASE = "https://zohaib-anwar-backend.onrender.com";
+/* backend-warmup: wake free Render dyno early so scan/portal are not slow */
+if("requestIdleCallback" in window){requestIdleCallback(()=>fetch(API_BASE+"/api/health").catch(()=>{}),{timeout:3000})}else{setTimeout(()=>fetch(API_BASE+"/api/health").catch(()=>{}),1500)}
 const OFFLINE_MSG = "Student portal is launching soon. For course access right now, contact Zohaib on Telegram @luffyempire77.";
 function portalToken(){return localStorage.getItem("portal_token")||""}
 async function api(path, opts){
