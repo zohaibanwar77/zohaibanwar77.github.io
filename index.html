@@ -730,8 +730,9 @@ html,body{overflow-x:clip}
 .free-chip{flex:0 0 auto;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(56,189,248,.08);color:#7dd3fc;font:inherit;font-weight:800;font-size:.82rem;cursor:pointer}
 .free-chip.active{background:linear-gradient(135deg,#2563eb,#fb2c5d);border-color:transparent;color:#fff}
 .free-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
-.book{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left;transition:transform .18s,border-color .18s}
-.book:hover{transform:translateY(-3px);border-color:rgba(56,189,248,.55)}
+.book{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left;transition:transform .18s,border-color .18s,box-shadow .18s;cursor:pointer}
+.book:hover{transform:translateY(-4px);border-color:#fb2c5d;box-shadow:0 16px 38px rgba(251,44,93,.22),0 0 0 1px rgba(56,189,248,.35)}
+.book:focus-visible{outline:2px solid #38bdf8;outline-offset:3px}
 .book-cover{height:104px;display:flex;align-items:center;justify-content:center;font-size:2.6rem;position:relative}
 .book-cover:before{content:"";position:absolute;left:10px;top:0;bottom:0;width:3px;background:rgba(255,255,255,.35)}
 .book-cover .free-badge{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.45);color:#fff;font-size:.65rem;font-weight:800;letter-spacing:1px;padding:3px 8px;border-radius:999px}
@@ -796,10 +797,7 @@ var FREE_RESOURCES=[
   url:"free-books/twelve-daily-anchors-steady-life.html",meta:"Original · 12 principles · Read/PDF",author:"Zohaib Anwar",icon:"⚓",hue:"linear-gradient(135deg,#0f766e,#1d4ed8)",download:"free-books/twelve-daily-anchors-steady-life.pdf"},
  {title:"The Quiet Hours: How to Do Your Best Work Without Distraction",type:"Book",category:"Books",
   description:"Original free book with fuller explanations: protect your attention, build quiet focus blocks, batch messages, rest well and follow a seven-day starter plan.",
-  url:"free-books/the-quiet-hours-focus-guide.html",meta:"Original · 8 chapters + plan · Read/PDF",author:"Zohaib Anwar",icon:"🎧",hue:"linear-gradient(135deg,#1e3a8a,#0f766e)",download:"free-books/the-quiet-hours-focus-guide.pdf"},
- {title:"War and Peace",type:"Book",category:"Books",
-  description:"Complete public-domain English translation by Louise and Aylmer Maude — free to read online or download from Project Gutenberg.",
-  url:"https://www.gutenberg.org/ebooks/2600",meta:"Public domain · Project Gutenberg",author:"Leo Tolstoy",icon:"📖",hue:"linear-gradient(135deg,#334155,#7f1d1d)",download:"https://www.gutenberg.org/ebooks/2600"}
+  url:"free-books/the-quiet-hours-focus-guide.html",meta:"Original · 8 chapters + plan · Read/PDF",author:"Zohaib Anwar",icon:"🎧",hue:"linear-gradient(135deg,#1e3a8a,#0f766e)",download:"free-books/the-quiet-hours-focus-guide.pdf"}
 ];
 var FREE_CATEGORIES=["All","Free Courses","Networking & CCNA","Cybersecurity & CEH","Linux","SOC / Blue Team","Books","PDFs & Notes"];
 (function(){
@@ -823,7 +821,7 @@ var FREE_CATEGORIES=["All","Free Courses","Networking & CCNA","Cybersecurity & C
   });
   count.textContent=FREE_RESOURCES.length?items.length+" of "+FREE_RESOURCES.length+" free resources":"";
   grid.innerHTML=items.map(function(r){
-   return '<article class="book"><div class="book-cover" style="background:'+esc(r.hue||'linear-gradient(135deg,#2563eb,#fb2c5d)')+'"><span>'+esc(r.icon||'📚')+'</span><span class="free-badge">FREE</span></div>'
+   return '<article class="book" tabindex="0" role="link" data-read-url="'+esc(r.url)+'" title="Click to read: '+esc(r.title)+'" aria-label="Read '+esc(r.title)+'"><div class="book-cover" style="background:'+esc(r.hue||'linear-gradient(135deg,#2563eb,#fb2c5d)')+'"><span>'+esc(r.icon||'📚')+'</span><span class="free-badge">FREE</span></div>'
     +'<div class="book-body"><h3>'+esc(r.title)+'</h3><div class="author">'+esc(r.author||r.category)+'</div><p>'+esc(r.description)+'</p>'
     +'<div class="book-actions"><a href="'+esc(r.url)+'" target="_blank" rel="noopener">📖 Read</a>'
     +(r.download?(r.download.indexOf('http')===0?'<a class="dl" href="'+esc(r.download)+'" target="_blank" rel="noopener">⬇ Download</a>':'<a class="dl" href="#" onclick="downloadBookPdf(\''+esc(r.download.split('/').pop().replace('.pdf',''))+'\');return false">⬇ PDF</a>'):'')
@@ -834,6 +832,17 @@ var FREE_CATEGORIES=["All","Free Courses","Networking & CCNA","Cybersecurity & C
    else empty.style.display=FREE_RESOURCES.length?'none':'';
   }
  }
+ function openBook(card){var u=card&&card.getAttribute('data-read-url');if(u)window.open(u,'_blank','noopener')}
+ grid.addEventListener('click',function(e){
+  if(e.target.closest('.book-actions a.dl'))return;
+  if(e.target.closest('.book-actions a'))return;
+  openBook(e.target.closest('.book'));
+ });
+ grid.addEventListener('keydown',function(e){
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  var card=e.target.closest('.book');if(!card||e.target.closest('a'))return;
+  e.preventDefault();openBook(card);
+ });
  search.addEventListener('input',render);render();
 })();
 </script>
