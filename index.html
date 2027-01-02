@@ -1432,7 +1432,84 @@ function answer(q){q=(q||'').toLowerCase();
  if(/shellhunt|tool|download|app|install/.test(q))return T.tool;
  return lang==="ur"?"Samajh gaya! Neeche wala sawal tap karo, ya WhatsApp/Telegram par message karo.":"Got it! Tap a question below, or message on WhatsApp/Telegram to discuss. I can answer instantly about scams, phishing, passwords, Wi-Fi, website hacks and courses."}
 var savedY=0;function toggle(open){var was=panel.classList.contains('open');panel.classList.toggle('open',open);btn.setAttribute('aria-expanded',open);if(open&&!was){savedY=window.scrollY;document.body.style.top=(-savedY)+'px';document.body.classList.add('sh-ai-lock')}else if(!open&&was){document.body.classList.remove('sh-ai-lock');document.body.style.top='';window.scrollTo(0,savedY)}}
-btn.addEventListener('click',function(e){e.stopPropagation();toggle(!panel.classList.contains('open'))});
+btn.addEventListener('click',function(e){e.stopPropagation();if(window.__shAiDragged){window.__shAiDragged=false;return}toggle(!panel.classList.contains('open'))});
+/* Draggable AI bubble (Zohaib 2027-01-02): mouse se click pakar kar, phone
+   par touch hold karke bubble kahin bhi le jao. Sirf tap = chat open.
+   Position yaad rehti hai; double-click/tap = wapas corner. */
+(function(){
+var st=document.createElement('style');
+st.textContent='#sh-ai-btn{touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}'
+ +'#sh-ai-btn.sh-dragging{cursor:grabbing;animation:none!important;transition:none!important;box-shadow:0 16px 40px rgba(0,0,0,.65),0 0 34px rgba(56,189,248,.8)}';
+document.head.appendChild(st);
+var badge=btn.querySelector('.ai-badge');
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function place(x,y){
+ var w=btn.offsetWidth,h=btn.offsetHeight;
+ x=clamp(x,6,Math.max(6,innerWidth-w-6)); y=clamp(y,6,Math.max(6,innerHeight-h-6));
+ btn.style.left=x+'px';btn.style.top=y+'px';btn.style.right='auto';btn.style.bottom='auto';
+ if(badge){ /* label hamesha screen ke andar, bubble ko touch kiye baghair */
+  if(y<92){badge.style.bottom='auto';badge.style.top='calc(100% + 10px)'}else{badge.style.top='auto';badge.style.bottom='calc(100% + 10px)'}
+  badge.style.transform='translateX('+(x<76?'-12%':(x+w>innerWidth-76?'-88%':'-50%'))+')';
+ }
+ placePanel(); return {x:x,y:y};
+}
+function placePanel(){
+ if(!panel.classList.contains('open'))return;
+ var r=btn.getBoundingClientRect(),pw=panel.offsetWidth,ph=panel.offsetHeight;
+ var left=clamp(r.right-pw,8,Math.max(8,innerWidth-pw-8));
+ var top=r.top-ph-12; if(top<8)top=r.bottom+12;
+ top=clamp(top,8,Math.max(8,innerHeight-ph-8));
+ panel.style.left=left+'px';panel.style.top=top+'px';panel.style.right='auto';panel.style.bottom='auto';
+}
+function save(p){
+ try{localStorage.setItem('sh-ai-pos',JSON.stringify({
+  fx:p.x/Math.max(1,innerWidth-btn.offsetWidth),
+  fy:p.y/Math.max(1,innerHeight-btn.offsetHeight)}))}catch(e){}
+}
+function restore(){
+ try{var s=JSON.parse(localStorage.getItem('sh-ai-pos')||'null');
+  if(s&&isFinite(s.fx)&&isFinite(s.fy))
+   place(s.fx*(innerWidth-btn.offsetWidth),s.fy*(innerHeight-btn.offsetHeight));
+ }catch(e){}
+}
+restore();
+new MutationObserver(placePanel).observe(panel,{attributes:true,attributeFilter:['class']});
+var drag=null;
+btn.addEventListener('pointerdown',function(e){
+ if(e.button!==undefined&&e.button!==0)return;
+ var r=btn.getBoundingClientRect();
+ drag={id:e.pointerId,sx:e.clientX,sy:e.clientY,x:r.left,y:r.top,moved:false,type:e.pointerType};
+ try{btn.setPointerCapture(e.pointerId)}catch(err){}
+});
+btn.addEventListener('pointermove',function(e){
+ if(!drag||e.pointerId!==drag.id)return;
+ var dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
+ if(!drag.moved&&Math.hypot(dx,dy)<7)return; /* chhota tap = click, drag nahi */
+ if(!drag.moved){drag.moved=true;btn.classList.add('sh-dragging');
+  if(drag.type==='touch'&&navigator.vibrate)navigator.vibrate(12);}
+ e.preventDefault(); place(drag.x+dx,drag.y+dy);
+});
+function end(e){
+ if(!drag||e.pointerId!==drag.id)return;
+ var wasDrag=drag.moved; drag=null; btn.classList.remove('sh-dragging');
+ if(wasDrag){window.__shAiDragged=true;
+  setTimeout(function(){window.__shAiDragged=false},350);
+  var r=btn.getBoundingClientRect(); save({x:r.left,y:r.top}); placePanel();}
+}
+btn.addEventListener('pointerup',end);
+btn.addEventListener('pointercancel',end);
+btn.addEventListener('contextmenu',function(e){e.preventDefault()});
+btn.addEventListener('dblclick',function(){ /* wapas apne corner par */
+ try{localStorage.removeItem('sh-ai-pos')}catch(e){}
+ btn.style.left='';btn.style.top='';btn.style.right='';btn.style.bottom='';
+ if(badge){badge.style.top='';badge.style.bottom='';badge.style.transform=''}
+ panel.style.left='';panel.style.top='';panel.style.right='';panel.style.bottom='';
+});
+var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){
+ if(btn.style.left){var r=btn.getBoundingClientRect();place(r.left,r.top)} placePanel();
+},120)});
+})();
+
 panel.querySelector('.sh-ai-x').addEventListener('click',function(){toggle(false)});
 document.addEventListener('click',function(e){if(panel.classList.contains('open')&&!panel.contains(e.target)&&e.target!==btn)toggle(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')toggle(false)});
