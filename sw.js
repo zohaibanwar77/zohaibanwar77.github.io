@@ -1,10 +1,15 @@
-// Zohaib Anwar portfolio service worker — safe network-first.
-// Pages always try the network first, so visitors never get a stale
-// portfolio; the cache is only an offline fallback.
-var CACHE = 'zohaib-portfolio-v3';
+// Zohaib Anwar portfolio service worker — auto-update, no reinstall.
+// Pages are network-first so the installed app always gets the latest
+// version; the cache is only an offline fallback. When a new version is
+// published the page shows an "Update available — Refresh" notice; tapping
+// it activates the new worker (SKIP_WAITING) and reloads once.
+var CACHE = 'zohaib-portfolio-v4';
 var CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE); }).catch(function () {}));
+});
+self.addEventListener('message', function (e) {
+  if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (keys) {

@@ -1,5 +1,5 @@
 {
-  "name": "Zohaib Anwar — Network Engineer & Cybersecurity",
+  "name": "Zohaib Anwar \u2014 Network Engineer & Cybersecurity",
   "short_name": "Zohaib Anwar",
   "description": "Portfolio of Zohaib Anwar (CCNA, CCNP, CEH), creator of ShellHunt-Pro. Free website scan, hack cleanup service and courses.",
   "lang": "en",
@@ -10,16 +10,17 @@
   "theme_color": "#070a18",
   "icons": [
     {
-      "src": "icon.svg",
+      "src": "icon.svg?v=20270102",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "icon.svg",
+      "src": "icon.svg?v=20270102",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "id": "/"
 }

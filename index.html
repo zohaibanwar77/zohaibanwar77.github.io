@@ -1267,7 +1267,49 @@ document.getElementById('sh-ai-lang').addEventListener('click',function(){lang=l
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;if(btn)btn.hidden=false;});
 if(btn)btn.addEventListener('click',function(){if(!deferred)return;deferred.prompt();deferred.userChoice.then(function(){deferred=null;btn.hidden=true;});});
 window.addEventListener('appinstalled',function(){if(btn)btn.hidden=true;});
-if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
+/* --- PWA auto-update: installed app updates itself, no reinstall --- */
+(function(){
+ if(!('serviceWorker' in navigator)||location.protocol!=='https:')return;
+ var refreshing=false;
+ navigator.serviceWorker.addEventListener('controllerchange',function(){
+   if(refreshing)return;refreshing=true;window.location.reload();
+ });
+ function showUpdate(reg){
+   if(document.getElementById('pwa-update'))return;
+   var bar=document.createElement('div');bar.id='pwa-update';bar.setAttribute('role','status');
+   bar.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));z-index:100000;display:flex;gap:10px;align-items:center;background:linear-gradient(90deg,#1e3a8a,#7f1d3a);color:#fff;border:1px solid rgba(125,211,252,.7);border-radius:999px;padding:10px 12px 10px 18px;box-shadow:0 14px 40px rgba(0,0,0,.55);font:600 14px/1.2 system-ui,sans-serif;max-width:calc(100vw - 24px)';
+   var txt=document.createElement('span');txt.textContent='Update available';
+   var btn=document.createElement('button');btn.type='button';btn.textContent='Refresh';
+   btn.style.cssText='background:#fff;color:#1e3a8a;border:0;border-radius:999px;padding:8px 16px;font:800 14px system-ui,sans-serif;cursor:pointer';
+   btn.onclick=function(){
+     btn.disabled=true;btn.textContent='Updating…';
+     if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});
+     else window.location.reload();
+   };
+   var x=document.createElement('button');x.type='button';x.textContent='✕';x.setAttribute('aria-label','Dismiss');
+   x.style.cssText='background:none;border:0;color:#fff;font-size:15px;cursor:pointer;padding:4px';
+   x.onclick=function(){bar.remove();};
+   bar.appendChild(txt);bar.appendChild(btn);bar.appendChild(x);document.body.appendChild(bar);
+ }
+ function watch(reg){
+   if(reg.waiting&&navigator.serviceWorker.controller)showUpdate(reg);
+   reg.addEventListener('updatefound',function(){
+     var nw=reg.installing;if(!nw)return;
+     nw.addEventListener('statechange',function(){
+       if(nw.state==='installed'&&navigator.serviceWorker.controller)showUpdate(reg);
+     });
+   });
+   function check(){reg.update().catch(function(){});}
+   check();
+   setInterval(check,60*60*1000);
+   document.addEventListener('visibilitychange',function(){if(!document.hidden)check();});
+   window.addEventListener('online',check);
+   window.addEventListener('focus',check);
+ }
+ window.addEventListener('load',function(){
+   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(watch).catch(function(){});
+ });
+})();
 })();
 </script>
 </body>
