@@ -958,7 +958,11 @@ body:before{animation:none!important}
 
 /* Portfolio performance + responsive stability (Zohaib focus) */
 html{scrollbar-gutter:stable}body{overflow-anchor:none;text-rendering:optimizeLegibility}
-section{content-visibility:auto;contain-intrinsic-size:auto 600px}
+/* Dashboard image stable (Zohaib video): content-visibility:auto section
+   height badal kar page/image ko khud upar-neechay pulse karta tha — hata diya.
+   Project image par koi float/pulse/scale animation nahi. */
+#project,#project .reveal,#project img{animation:none!important;transform:none!important;transition:none!important}
+#project img{display:block;aspect-ratio:16/9;width:100%;height:auto}
 img{max-width:100%;height:auto}
 @media(max-width:1024px){.wrap{padding:0 20px}.hero{padding:140px 0 80px}}
 @media(max-width:768px){.wrap{padding:0 16px}.hero{padding:120px 0 64px}h2{font-size:clamp(1.6rem,6vw,2.2rem)}}
