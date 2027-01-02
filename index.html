@@ -473,7 +473,7 @@ html,body{overflow-x:clip}
 <a class="logo" href="#top">Zohaib<span>.</span>Anwar</a>
 <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks">☰</button>
 <div class="navlinks" id="navlinks">
-<a href="#about">About</a><a href="#services">Services</a><a href="#skills">Skills</a><a href="#journey">Education</a><a href="#project">Project</a><a href="#case-study">Case Study</a><a href="#cleanup">Hack Cleanup</a><a href="#courses">Courses</a><a href="portal.html">Student Portal</a><a href="#scan">Free Scan</a><a href="#contact">Contact</a>
+<a href="#about">About</a><a href="#services">Services</a><a href="#skills">Skills</a><a href="#journey">Education</a><a href="#project">Project</a><a href="#case-study">Case Study</a><a href="#cleanup">Hack Cleanup</a><a href="#courses">Courses</a><a href="#free-resources">Free Resources</a><a href="portal.html">Student Portal</a><a href="#scan">Free Scan</a><a href="#contact">Contact</a>
 </div>
 </nav></div></header>
 
@@ -714,6 +714,93 @@ html,body{overflow-x:clip}
 <a class="btn btn-ghost" href="https://whatsapp.com/channel/0029VbEXpgODTkJww0M76i2w" target="_blank" rel="noopener">WhatsApp Channel</a></div>
 </div></div></section>
 
+
+<section id="free-resources"><div class="wrap">
+<div class="sec-head reveal"><span class="kicker">Free Resources</span><h2>Free Courses, Books &amp; PDFs</h2>
+<p>Free learning material shared by Zohaib — courses, books, PDFs, notes and guides for networking, cybersecurity and IT. New resources are added regularly. Everything here is free to open — no payment, no sign-up.</p></div>
+<style>
+.free-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.free-search{flex:1 1 260px;max-width:420px;padding:13px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font:inherit}
+.free-search:focus{outline:2px solid rgba(56,189,248,.7);outline-offset:2px}
+.free-count{color:var(--muted);font-weight:700;font-size:.92rem}
+.free-chips{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:22px}
+.free-chip{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(56,189,248,.08);color:#7dd3fc;font:inherit;font-weight:800;font-size:.88rem;cursor:pointer}
+.free-chip:hover{background:rgba(56,189,248,.2);color:#fff}
+.free-chip.active{background:linear-gradient(135deg,#2563eb,#fb2c5d);border-color:transparent;color:#fff}
+.free-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+@media(max-width:900px){.free-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.free-grid{grid-template-columns:1fr}.free-search{max-width:none}}
+.free-card{display:flex;flex-direction:column;height:100%;text-align:left}
+.free-card .free-type{color:#38bdf8;font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:.72rem}
+.free-card h3{margin:8px 0 10px;font-size:1.25rem}
+.free-card p{color:var(--muted);margin-bottom:16px}
+.free-card .free-meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.free-card .free-meta span{padding:7px 12px;border-radius:999px;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.4);color:#7dd3fc;font-weight:800;font-size:.8rem}
+.free-card .btn{margin-top:auto;text-align:center}
+.free-empty{text-align:center;padding:44px 28px;border-style:dashed}
+.free-empty h3{font-size:1.4rem;margin-bottom:10px}
+.free-empty p{color:var(--muted);max-width:620px;margin:0 auto 20px}
+</style>
+<div class="free-tools reveal">
+<input class="free-search" id="free-search" type="search" placeholder="🔎 Search free courses, books, PDFs..." aria-label="Search free resources">
+<span class="free-count" id="free-count" role="status" aria-live="polite"></span>
+</div>
+<div class="free-chips reveal" id="free-chips" role="group" aria-label="Filter free resources by category"></div>
+<div class="free-grid" id="free-grid"></div>
+<div class="card free-empty reveal" id="free-empty">
+<h3>📚 First free resources are being added</h3>
+<p>Free courses, books, PDFs and notes will appear here category-wise — Networking &amp; CCNA, Cybersecurity &amp; CEH, Linux, SOC / Blue Team, Books and PDFs &amp; Notes. Join the Telegram channel to get notified the moment new material is uploaded.</p>
+<div class="cta" style="justify-content:center">
+<a class="btn btn-primary" href="https://t.me/ethicalhackingnetworkinghub" target="_blank" rel="noopener">Join Telegram Channel</a>
+<a class="btn btn-ghost" href="https://whatsapp.com/channel/0029VbEXpgODTkJww0M76i2w" target="_blank" rel="noopener">WhatsApp Channel</a></div>
+</div>
+<p style="color:var(--muted);max-width:760px;margin:20px auto 0;text-align:center;font-size:.92rem">Only free, open or authorized learning material is shared in this section. If you are a rights holder and believe something here should not be listed, contact Zohaib on Telegram and it will be removed.</p>
+<script>
+/* FREE RESOURCES — managed by Muse for Zohaib.
+   Zohaib sends a Google Drive folder/link (or files) -> Muse adds one object per resource here.
+   Only Zohaib's own material or free/open/authorized resources are listed. Paid copyrighted
+   books/courses are never added. Fields: title, type (Free Course|Book|PDF|Notes|Guide|Lab),
+   category, description, url (Drive share link), meta (optional short label e.g. "PDF · 120 pages").
+   Example:
+   {title:"CCNA Subnetting Notes",type:"PDF",category:"Networking & CCNA",
+    description:"Step-by-step subnetting notes with practice questions.",
+    url:"https://drive.google.com/...",meta:"PDF · Free download"} */
+var FREE_RESOURCES=[];
+var FREE_CATEGORIES=["All","Free Courses","Networking & CCNA","Cybersecurity & CEH","Linux","SOC / Blue Team","Books","PDFs & Notes"];
+(function(){
+ var grid=document.getElementById('free-grid'),empty=document.getElementById('free-empty'),
+     chips=document.getElementById('free-chips'),search=document.getElementById('free-search'),
+     count=document.getElementById('free-count'),active="All";
+ if(!grid||!chips)return;
+ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+ FREE_CATEGORIES.forEach(function(cat){
+  var b=document.createElement('button');b.type='button';b.className='free-chip'+(cat===active?' active':'');
+  b.textContent=cat;b.setAttribute('aria-pressed',cat===active?'true':'false');
+  b.onclick=function(){active=cat;[].forEach.call(chips.children,function(x){var on=x.textContent===cat;x.classList.toggle('active',on);x.setAttribute('aria-pressed',on?'true':'false')});render()};
+  chips.appendChild(b);
+ });
+ function render(){
+  var q=(search.value||"").trim().toLowerCase();
+  var items=FREE_RESOURCES.filter(function(r){
+   var catOk=active==="All"||r.category===active||(active==="Free Courses"&&r.type==="Free Course")||(active==="Books"&&r.type==="Book")||(active==="PDFs & Notes"&&(r.type==="PDF"||r.type==="Notes"));
+   var qOk=!q||(r.title+" "+r.type+" "+r.category+" "+r.description).toLowerCase().indexOf(q)>-1;
+   return catOk&&qOk;
+  });
+  count.textContent=FREE_RESOURCES.length?items.length+" of "+FREE_RESOURCES.length+" free resources":"";
+  grid.innerHTML=items.map(function(r){
+   return '<div class="card free-card"><span class="free-type">'+esc(r.type)+' · Free</span><h3>'+esc(r.title)+'</h3><p>'+esc(r.description)+'</p>'
+    +'<div class="free-meta"><span>'+esc(r.category)+'</span>'+(r.meta?'<span>'+esc(r.meta)+'</span>':'')+'</div>'
+    +'<a class="btn btn-primary" href="'+esc(r.url)+'" target="_blank" rel="noopener">Open Free Resource →</a></div>';
+  }).join("");
+  if(empty){
+   if(FREE_RESOURCES.length&&!items.length){empty.style.display='';empty.querySelector('h3').textContent='🔎 No match found';empty.querySelector('p').textContent='Try a different search or category — new free resources are added regularly.';}
+   else empty.style.display=FREE_RESOURCES.length?'none':'';
+  }
+ }
+ search.addEventListener('input',render);render();
+})();
+</script>
+</div></section>
 
 <section id="portal"><div class="wrap">
 <div class="sec-head reveal"><span class="kicker">Student Portal</span><h2>Your VIP learning dashboard</h2>
