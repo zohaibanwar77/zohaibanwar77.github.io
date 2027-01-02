@@ -733,7 +733,7 @@ html,body{overflow-x:clip}
 .book{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left;transition:transform .18s,border-color .18s,box-shadow .18s;cursor:pointer}
 .book:hover{transform:translateY(-4px);border-color:#fb2c5d;box-shadow:0 16px 38px rgba(251,44,93,.22),0 0 0 1px rgba(56,189,248,.35)}
 .book:focus-visible{outline:2px solid #38bdf8;outline-offset:3px}
-.book-cover{height:104px;display:flex;align-items:center;justify-content:center;font-size:2.6rem;position:relative}
+.book-cover{height:124px;overflow:hidden}.book-cover img{width:100%;height:100%;object-fit:cover;display:block}.book-cover{display:flex;align-items:center;justify-content:center;font-size:2.6rem;position:relative}
 .book-cover:before{content:"";position:absolute;left:10px;top:0;bottom:0;width:3px;background:rgba(255,255,255,.35)}
 .book-cover .free-badge{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.45);color:#fff;font-size:.65rem;font-weight:800;letter-spacing:1px;padding:3px 8px;border-radius:999px}
 .book-body{display:flex;flex-direction:column;flex:1;padding:12px}
@@ -746,7 +746,7 @@ html,body{overflow-x:clip}
 .free-empty{text-align:center;padding:34px 24px;border-style:dashed}
 .free-empty h3{font-size:1.3rem;margin-bottom:8px}
 .free-empty p{color:var(--muted);max-width:620px;margin:0 auto 16px}
-@media(max-width:560px){.free-grid{grid-template-columns:1fr 1fr;gap:10px}.book-cover{height:88px;font-size:2.2rem}.book-body{padding:10px}}
+@media(max-width:560px){.free-grid{grid-template-columns:1fr 1fr;gap:10px}.book-cover{height:96px;font-size:2.2rem}.book-body{padding:10px}}
 </style>
 <div class="free-tools reveal">
 <input class="free-search" id="free-search" type="search" placeholder="🔎 Search free courses, books, PDFs..." aria-label="Search free resources">
@@ -776,28 +776,31 @@ html,body{overflow-x:clip}
 var FREE_RESOURCES=[
  {title:"Build an Offer People Understand",type:"Book",category:"Books",
   description:"Original free mini-book: package a service around one clear problem, an honest result, proof and one easy next step.",
-  url:"free-books/build-an-offer-people-understand.html",meta:"Original · 5 chapters · Print/PDF",author:"Zohaib Anwar",icon:"🎯",hue:"linear-gradient(135deg,#1d4ed8,#7c3aed)",download:"free-books/build-an-offer-people-understand.pdf"},
+  url:"free-books/build-an-offer-people-understand.html",meta:"Original · 5 chapters · Print/PDF",author:"Zohaib Anwar",icon:"🎯",hue:"linear-gradient(135deg,#1d4ed8,#7c3aed)",download:"free-books/build-an-offer-people-understand.pdf",cover:"free-books/covers/build-an-offer-people-understand.svg"},
  {title:"Your First One-Page Marketing Map",type:"Book",category:"Books",
   description:"Original free mini-book: audience, message, channels and a simple weekly marketing rhythm on one page.",
-  url:"free-books/one-page-marketing-map.html",meta:"Original · 5 chapters · Print/PDF",author:"Zohaib Anwar",icon:"🗺️",hue:"linear-gradient(135deg,#0e7490,#2563eb)",download:"free-books/one-page-marketing-map.pdf"},
+  url:"free-books/one-page-marketing-map.html",meta:"Original · 5 chapters · Print/PDF",author:"Zohaib Anwar",icon:"🗺️",hue:"linear-gradient(135deg,#0e7490,#2563eb)",download:"free-books/one-page-marketing-map.pdf",cover:"free-books/covers/one-page-marketing-map.svg"},
  {title:"Character Habits for a Stronger Life",type:"Book",category:"Books",
   description:"Original free mini-book: honesty, discipline, patience and responsibility through small daily habits.",
-  url:"free-books/character-habits-stronger-life.html",meta:"Original · 5 chapters · Print/PDF",author:"Zohaib Anwar",icon:"💪",hue:"linear-gradient(135deg,#9d174d,#7c2d12)",download:"free-books/character-habits-stronger-life.pdf"},
+  url:"free-books/character-habits-stronger-life.html",meta:"Original · 5 chapters · Print/PDF",author:"Zohaib Anwar",icon:"💪",hue:"linear-gradient(135deg,#9d174d,#7c2d12)",download:"free-books/character-habits-stronger-life.pdf",cover:"free-books/covers/character-habits-stronger-life.svg"},
  {title:"Money Journal: 30 Days to Control Spending",type:"Book",category:"Books",
   description:"Original free mini-book: record spending, stop leaks, save first and plan the next thirty days calmly.",
-  url:"free-books/money-journal-30-days.html",meta:"Original · 5 chapters · Print/PDF",author:"Zohaib Anwar",icon:"💰",hue:"linear-gradient(135deg,#065f46,#0e7490)",download:"free-books/money-journal-30-days.pdf"},
+  url:"free-books/money-journal-30-days.html",meta:"Original · 5 chapters · Print/PDF",author:"Zohaib Anwar",icon:"💰",hue:"linear-gradient(135deg,#065f46,#0e7490)",download:"free-books/money-journal-30-days.pdf",cover:"free-books/covers/money-journal-30-days.svg"},
  {title:"Speak Clearly: Practical English Confidence Guide",type:"Book",category:"Books",
   description:"Original free mini-book: pronunciation, sentence frames and daily speaking drills for clear, confident English.",
-  url:"free-books/speak-clearly-english-confidence.html",meta:"Original · 5 chapters · Print/PDF",author:"Zohaib Anwar",icon:"🗣️",hue:"linear-gradient(135deg,#6d28d9,#db2777)",download:"free-books/speak-clearly-english-confidence.pdf"},
+  url:"free-books/speak-clearly-english-confidence.html",meta:"Original · 5 chapters · Print/PDF",author:"Zohaib Anwar",icon:"🗣️",hue:"linear-gradient(135deg,#6d28d9,#db2777)",download:"free-books/speak-clearly-english-confidence.pdf",cover:"free-books/covers/speak-clearly-english-confidence.svg"},
  {title:"Before You Quit: A Safe Plan to Start Your Own Work",type:"Book",category:"Books",
   description:"Original free mini-book: build proof, save a safety runway and test income before leaving a job.",
-  url:"free-books/before-you-quit-safe-plan.html",meta:"Original · 5 chapters · Print/PDF",author:"Zohaib Anwar",icon:"🚀",hue:"linear-gradient(135deg,#b45309,#be123c)",download:"free-books/before-you-quit-safe-plan.pdf"},
+  url:"free-books/before-you-quit-safe-plan.html",meta:"Original · 5 chapters · Print/PDF",author:"Zohaib Anwar",icon:"🚀",hue:"linear-gradient(135deg,#b45309,#be123c)",download:"free-books/before-you-quit-safe-plan.pdf",cover:"free-books/covers/before-you-quit-safe-plan.svg"},
  {title:"Twelve Daily Anchors for a Steady Life",type:"Book",category:"Books",
   description:"Original free mini-book: twelve practical principles for order, honesty, health, work, family and calm progress.",
-  url:"free-books/twelve-daily-anchors-steady-life.html",meta:"Original · 12 principles · Read/PDF",author:"Zohaib Anwar",icon:"⚓",hue:"linear-gradient(135deg,#0f766e,#1d4ed8)",download:"free-books/twelve-daily-anchors-steady-life.pdf"},
+  url:"free-books/twelve-daily-anchors-steady-life.html",meta:"Original · 12 principles · Read/PDF",author:"Zohaib Anwar",icon:"⚓",hue:"linear-gradient(135deg,#0f766e,#1d4ed8)",download:"free-books/twelve-daily-anchors-steady-life.pdf",cover:"free-books/covers/twelve-daily-anchors-steady-life.svg"},
  {title:"The Quiet Hours: How to Do Your Best Work Without Distraction",type:"Book",category:"Books",
   description:"Original free book with fuller explanations: protect your attention, build quiet focus blocks, batch messages, rest well and follow a seven-day starter plan.",
-  url:"free-books/the-quiet-hours-focus-guide.html",meta:"Original · 8 chapters + plan · Read/PDF",author:"Zohaib Anwar",icon:"🎧",hue:"linear-gradient(135deg,#1e3a8a,#0f766e)",download:"free-books/the-quiet-hours-focus-guide.pdf"}
+  url:"free-books/the-quiet-hours-focus-guide.html",meta:"Original · 8 chapters + plan · Read/PDF",author:"Zohaib Anwar",icon:"🎧",hue:"linear-gradient(135deg,#1e3a8a,#0f766e)",download:"free-books/the-quiet-hours-focus-guide.pdf",cover:"free-books/covers/the-quiet-hours-focus-guide.svg"} ,
+ {title:"The Mirror and the Crown: How Pride Quietly Blocks Your Growth",type:"Book",category:"Books",
+  description:"Original free book with deep explanations: spot pride in daily life, stay teachable, handle praise and criticism, stop comparison and earn real respect.",
+  url:"free-books/mirror-and-crown-pride-growth.html",meta:"Original · 8 chapters + plan · Read/PDF",author:"Zohaib Anwar",icon:"🪞",hue:"linear-gradient(135deg,#312e81,#9d174d)",download:"free-books/mirror-and-crown-pride-growth.pdf",cover:"free-books/covers/mirror-and-crown-pride-growth.svg"}
 ];
 var FREE_CATEGORIES=["All","Free Courses","Networking & CCNA","Cybersecurity & CEH","Linux","SOC / Blue Team","Books","PDFs & Notes"];
 (function(){
@@ -821,7 +824,7 @@ var FREE_CATEGORIES=["All","Free Courses","Networking & CCNA","Cybersecurity & C
   });
   count.textContent=FREE_RESOURCES.length?items.length+" of "+FREE_RESOURCES.length+" free resources":"";
   grid.innerHTML=items.map(function(r){
-   return '<article class="book" tabindex="0" role="link" data-read-url="'+esc(r.url)+'" title="Click to read: '+esc(r.title)+'" aria-label="Read '+esc(r.title)+'"><div class="book-cover" style="background:'+esc(r.hue||'linear-gradient(135deg,#2563eb,#fb2c5d)')+'"><span>'+esc(r.icon||'📚')+'</span><span class="free-badge">FREE</span></div>'
+   return '<article class="book" tabindex="0" role="link" data-read-url="'+esc(r.url)+'" title="Click to read: '+esc(r.title)+'" aria-label="Read '+esc(r.title)+'"><div class="book-cover" style="background:'+esc(r.hue||'linear-gradient(135deg,#2563eb,#fb2c5d)')+'">'+(r.cover?'<img src="'+esc(r.cover)+'" alt="" loading="lazy">':''+(r.cover?'<img src="'+esc(r.cover)+'" alt="" loading="lazy">':'<span>'+esc(r.icon||'📚')+'</span>')+'')+'<span class="free-badge">FREE</span></div>'
     +'<div class="book-body"><h3>'+esc(r.title)+'</h3><div class="author">'+esc(r.author||r.category)+'</div><p>'+esc(r.description)+'</p>'
     +'<div class="book-actions"><a href="'+esc(r.url)+'">📖 Read</a>'
     +(r.download?(r.download.indexOf('http')===0?'<a class="dl" href="'+esc(r.download)+'" target="_blank" rel="noopener">⬇ Download</a>':'<a class="dl" href="#" onclick="downloadBookPdf(\''+esc(r.download.split('/').pop().replace('.pdf',''))+'\');return false">⬇ PDF</a>'):'')

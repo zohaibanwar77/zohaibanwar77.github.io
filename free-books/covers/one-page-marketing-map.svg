@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="Your First One-Page Marketing Map">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e7490"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
+<radialGradient id="glow" cx="0.5" cy="0.38" r="0.55"><stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs>
+<rect width="600" height="400" fill="url(#g)"/><rect width="600" height="400" fill="url(#glow)"/>
+<circle cx="70" cy="55" r="3" fill="#fff" opacity=".7"/><circle cx="530" cy="45" r="2.5" fill="#fff" opacity=".6"/><circle cx="480" cy="110" r="2" fill="#fff" opacity=".5"/><circle cx="115" cy="130" r="2" fill="#fff" opacity=".5"/>
+
+<path d="M110 235 C190 120 300 250 385 130" fill="none" stroke="#fde68a" stroke-width="7" stroke-dasharray="14 12" stroke-linecap="round"/>
+<circle cx="110" cy="235" r="16" fill="#38bdf8" stroke="#fff" stroke-width="5"/>
+<path d="M385 62 c-30 0 -48 20 -48 44 c0 34 48 78 48 78 s48 -44 48 -78 c0 -24 -18 -44 -48 -44z" fill="#fb2c5d" stroke="#fff" stroke-width="5"/>
+<circle cx="385" cy="106" r="17" fill="#fff"/>
+<rect x="205" y="95" width="90" height="60" rx="10" fill="#ffffff" opacity=".16" stroke="#fff" stroke-width="3"/>
+<line x1="220" y1="115" x2="280" y2="115" stroke="#fff" stroke-width="5" stroke-linecap="round"/><line x1="220" y1="133" x2="262" y2="133" stroke="#7dd3fc" stroke-width="5" stroke-linecap="round"/>
+<text x="300" y="292" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="800" fill="#ffffff">Your First One-Page</text><text x="300" y="324" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="800" fill="#ffffff">Marketing Map</text>
+<text x="300" y="358" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#e0f2fe">Audience · message · channels · rhythm</text>
+<text x="300" y="386" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12" letter-spacing="3" fill="#ffffff" opacity="0.85">ZOHAIB ANWAR · FREE GUIDE</text>
+</svg>
