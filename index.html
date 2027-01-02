@@ -804,7 +804,7 @@ addEventListener('resize',function(){if(innerWidth>1024)close()});})();
 /* scroll-slide-vibe */
 (function(){var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;var els=[].slice.call(document.querySelectorAll('.reveal'));
 els.forEach(function(el,i){var sib=[].slice.call(el.parentNode.children).filter(function(c){return c.classList&&c.classList.contains('reveal')});var idx=sib.indexOf(el);
-el.style.setProperty('--d',Math.min(idx,6)*110+'ms');
+el.style.setProperty('--d',Math.min(idx,4)*60+'ms');
 if(el.classList.contains('sec-head'))el.dataset.slide='left';
 else if(el.classList.contains('card'))el.dataset.slide=(idx%2?'right':'left');
 else if(el.querySelector('img'))el.dataset.slide='zoom';});
@@ -1171,6 +1171,26 @@ html,body{overflow-x:clip!important}html{scrollbar-gutter:stable;overflow-anchor
 #sh-ai-btn{right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom))}
 #sh-ai-btn .ai-badge{transform:translateY(-50%);font-size:10px;padding:4px 9px}}
 @media(max-width:380px){.proof-strip{grid-template-columns:1fr 1fr}.hero-alt{font-size:.9rem}}
+</style>
+<style>
+/* === Ghost fix FINAL (Zohaib video 2027-01-02) ===
+   Reveal once-only hai (observer unobserve). Ghost ki asal wajah lambi
+   opacity transition + translucent cards + particles thi: tez scroll par
+   aadha-fade text purane text ke upar dikhta tha. Ab: reveal chhota aur
+   teiz, cards solid, backdrop-blur band har size par, particles halke,
+   text-shadow band. Animation halki slide+fade rehti hai. */
+.reveal,.reveal[data-slide="left"],.reveal[data-slide="right"],.reveal[data-slide="zoom"],.reveal[data-from="top"]{opacity:0;filter:none!important;transform:translateY(14px)!important;transition:opacity .35s ease,transform .45s cubic-bezier(.16,1,.3,1)!important}
+.reveal.in{opacity:1;transform:none!important;transition:opacity .4s ease var(--d,0ms),transform .5s cubic-bezier(.16,1,.3,1) var(--d,0ms)!important}
+.card,.jcard,.badge,header,.navlinks,.modal-bg{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.card{background:rgba(15,21,46,.97)!important}
+.jcard{background:rgba(15,21,46,.97)!important}
+header{background:rgba(7,10,24,.98)!important}
+#particles{opacity:.28!important}
+.sec-head h2,.hero h1{text-shadow:none!important}
+body{padding-bottom:110px}
+#sh-ai-btn{width:56px;height:56px}
+@media(max-width:640px){#sh-ai-btn{width:52px;height:52px}#sh-ai-btn svg{width:32px;height:32px}body{padding-bottom:104px}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important;transition:none!important}}
 </style>
 <button id="sh-ai-btn" type="button" aria-label="Ask AI assistant" aria-expanded="false">
 <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4l20 7v16c0 15-8.5 26-20 33C20.5 53 12 42 12 27V11z" fill="#12275c" stroke="#38bdf8" stroke-width="3"/><rect x="21" y="24" width="22" height="17" rx="6" fill="#0a0f26" stroke="#fb2c5d" stroke-width="2.5"/><circle cx="27" cy="32" r="2.6" fill="#7dd3fc"/><circle cx="37" cy="32" r="2.6" fill="#7dd3fc"/><path d="M27 38q5 3 10 0" stroke="#7dd3fc" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M32 24v-6" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="15" r="3" fill="#fb2c5d"/></svg><span class="dot"></span><span class="ai-badge">AI Assistant</span></button>
