@@ -577,32 +577,6 @@ html{overflow-anchor:none}
 <div id="scan-result"><p style="color:var(--muted)">Your report will appear here — every finding with its damage, possible attacks, how to defend, and the benefit of fixing it.</p></div>
 </div></div></section>
 
-<div class="card reveal" style="margin-top:22px"><h3>🤖 Ask AI — tap a question, get a direct answer</h3>
-<div style="display:flex;flex-wrap:wrap;gap:10px;margin:12px 0" id="pf-ai-chips">
-<button class="btn btn-ghost" type="button" data-q="easypaisa">💳 Avoid Easypaisa scams</button>
-<button class="btn btn-ghost" type="button" data-q="otp">🔐 OTP message?</button>
-<button class="btn btn-ghost" type="button" data-q="password">🔑 Password + 2FA</button>
-<button class="btn btn-ghost" type="button" data-q="wifi">📶 Wi-Fi secure</button>
-<button class="btn btn-ghost" type="button" data-q="phishing">🎣 Phishing link</button>
-<button class="btn btn-ghost" type="button" data-q="hack">🚨 Website hacked</button>
-</div>
-<p id="pf-ai-out" style="color:var(--muted)" aria-live="polite">🤖 Tap a question above — the direct answer appears here.</p>
-<p style="margin-top:14px">📲 <a href="https://zohaibanwar77.github.io/ShellHunt-Pro/app/" target="_blank" rel="noopener"><strong>Install Phone App — Free</strong></a> ·
-💬 Discuss: <a href="https://whatsapp.com/channel/0029VbEXpgODTkJww0M76i2w" target="_blank" rel="noopener"><strong>WhatsApp</strong></a> ·
-<a href="https://t.me/ethicalhackingnetworkinghub" target="_blank" rel="noopener"><strong>Telegram</strong></a> ·
-Direct <a href="https://t.me/luffyempire77" target="_blank" rel="noopener">@luffyempire77</a></p></div>
-<script>
-(function(){var a={
-easypaisa:"🤖 Never share OTP/PIN — Easypaisa/JazzCash/banks never ask for it. If a message says your account is blocked, do not click the link; open the official app yourself and check the message in ScamShield (phone app).",
-otp:"🤖 Any message asking for your OTP is 100% a scam. A real company never asks you to send the code back. Block and report the number.",
-password:"🤖 Use a different long password (12+) for every account, a password manager, and turn on 2FA authenticator everywhere.",
-wifi:"🤖 Change the router admin password, use WPA2/WPA3, turn WPS off, update firmware. If an unknown device appears, change the Wi-Fi password.",
-phishing:"🤖 Check brand spelling, domain ending (.xyz/.top are suspicious) and HTTPS. Check the link in ScamShield; if unsure, open the official app yourself.",
-hack:"🤖 Put the site in maintenance mode, rotate passwords, run a ShellHunt-Pro scan, quarantine injected files, restore a clean backup, then rescan to confirm."};
-var out=document.getElementById("pf-ai-out");
-document.querySelectorAll("#pf-ai-chips button").forEach(function(b){
-b.addEventListener("click",function(){out.textContent=a[b.dataset.q]||"";});});})();
-</script>
 <section id="reviews"><div class="wrap">
 <div class="sec-head reveal"><span class="kicker">Student Reviews</span><h2>What students say</h2></div>
 <div id="reviews-list" class="portal-grid"><div class="card reveal"><p style="color:var(--muted)">Reviews from enrolled students appear here.</p></div></div>
@@ -939,6 +913,7 @@ body:before{animation:none!important}
 #particles{opacity:.55}
 #sh-ai-btn{position:fixed;right:18px;bottom:18px;z-index:9999;width:62px;height:62px;border-radius:50%;border:2px solid rgba(125,211,252,.8);background:radial-gradient(circle at 35% 30%,#1e3a8a,#0a0f26 70%);box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 22px rgba(56,189,248,.45);cursor:pointer;display:grid;place-items:center;padding:0}
 #sh-ai-btn:hover{transform:scale(1.06)}
+#sh-ai-btn .ai-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#2563eb,#e11d48);color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em;padding:2px 9px;border-radius:999px;border:2px solid #0a0f26;box-shadow:0 4px 14px rgba(0,0,0,.5);pointer-events:none;z-index:2}
 #sh-ai-btn .dot{position:absolute;top:2px;right:2px;width:13px;height:13px;border-radius:50%;background:#fb2c5d;border:2px solid #0a0f26}
 #sh-ai-panel{position:fixed;right:18px;bottom:92px;z-index:9999;width:min(380px,calc(100vw - 24px));max-height:min(620px,calc(100dvh - 120px));display:none;flex-direction:column;background:linear-gradient(165deg,#101a3d,#0a0f26);border:1px solid rgba(96,140,255,.5);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.65);overflow:hidden;color:#e6eefc;font-family:inherit}
 #sh-ai-panel.open{display:flex}
@@ -970,7 +945,7 @@ img{max-width:100%;height:auto}
 @media(hover:none){*{animation-duration:.01ms!important;transition-duration:.15s!important}}
 </style>
 <button id="sh-ai-btn" type="button" aria-label="Ask AI assistant" aria-expanded="false">
-<svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4l20 7v16c0 15-8.5 26-20 33C20.5 53 12 42 12 27V11z" fill="#12275c" stroke="#38bdf8" stroke-width="3"/><rect x="21" y="24" width="22" height="17" rx="6" fill="#0a0f26" stroke="#fb2c5d" stroke-width="2.5"/><circle cx="27" cy="32" r="2.6" fill="#7dd3fc"/><circle cx="37" cy="32" r="2.6" fill="#7dd3fc"/><path d="M27 38q5 3 10 0" stroke="#7dd3fc" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M32 24v-6" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="15" r="3" fill="#fb2c5d"/></svg><span class="dot"></span></button>
+<svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4l20 7v16c0 15-8.5 26-20 33C20.5 53 12 42 12 27V11z" fill="#12275c" stroke="#38bdf8" stroke-width="3"/><rect x="21" y="24" width="22" height="17" rx="6" fill="#0a0f26" stroke="#fb2c5d" stroke-width="2.5"/><circle cx="27" cy="32" r="2.6" fill="#7dd3fc"/><circle cx="37" cy="32" r="2.6" fill="#7dd3fc"/><path d="M27 38q5 3 10 0" stroke="#7dd3fc" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M32 24v-6" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="15" r="3" fill="#fb2c5d"/></svg><span class="dot"></span><span class="ai-badge">AI</span></button>
 <div id="sh-ai-panel" role="dialog" aria-label="AI assistant">
 <div class="sh-ai-head"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4l20 7v16c0 15-8.5 26-20 33C20.5 53 12 42 12 27V11z" fill="#12275c" stroke="#38bdf8" stroke-width="3"/><rect x="21" y="24" width="22" height="17" rx="6" fill="#0a0f26" stroke="#fb2c5d" stroke-width="2.5"/><circle cx="27" cy="32" r="2.6" fill="#7dd3fc"/><circle cx="37" cy="32" r="2.6" fill="#7dd3fc"/><path d="M27 38q5 3 10 0" stroke="#7dd3fc" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
 <div><b>ShellHunt AI</b><small>Online — ask a question, get a direct answer</small></div>
