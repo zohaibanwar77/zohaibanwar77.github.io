@@ -37,6 +37,8 @@ try{history.scrollRestoration='manual'}catch(e){}
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Zohaib Anwar — Network Engineer & Cybersecurity Professional">
+<meta property="og:image" content="https://zohaibanwar77.github.io/icon.svg">
+<meta name="twitter:image" content="https://zohaibanwar77.github.io/icon.svg">
 <meta name="twitter:description" content="CCNA & CCNP · CEH · Creator of ShellHunt-Pro · Website hack cleanup & hardening">
 <style>
 :root{--bg:#070a18;--bg2:#0a0f26;--card:rgba(18,24,52,.72);--line:rgba(96,140,255,.28);--text:#eef2ff;--muted:#a9b8dd;--accent:#38bdf8;--accent2:#fb2c5d;--radius:18px}
@@ -844,16 +846,16 @@ var FREE_CATEGORIES=["All","Free Courses","Networking & CCNA","Cybersecurity & C
 <div class="portal-grid">
 <div class="card reveal"><h3>✉️ Contact form</h3>
 <form id="contact-form" class="portal-form">
-<input type="text" id="contact-name" placeholder="Your name" required>
-<input type="email" id="contact-email" placeholder="Your email" required>
-<input type="text" id="contact-subject" placeholder="Subject">
+<input type="text" id="contact-name" placeholder="Your name" required autocomplete="name" aria-label="Your name">
+<input type="email" id="contact-email" placeholder="Your email" required autocomplete="email" aria-label="Your email">
+<input type="text" id="contact-subject" placeholder="Subject" aria-label="Subject">
 <textarea id="contact-body" placeholder="Your message..." required></textarea>
 <button class="btn btn-primary" type="submit">Send Message</button></form>
 <p class="portal-msg" id="contact-msg" role="status" aria-live="polite"></p></div>
 <div class="card reveal"><h3>📰 Security newsletter</h3>
 <p style="color:var(--muted)">New courses, networking tips and cybersecurity updates — straight to your inbox.</p>
 <form id="newsletter-form" class="portal-form">
-<input type="email" id="newsletter-email" placeholder="Your email" required>
+<input type="email" id="newsletter-email" placeholder="Your email" required autocomplete="email" aria-label="Your email for newsletter">
 <button class="btn btn-primary" type="submit">Subscribe Free</button></form>
 <p class="portal-msg" id="newsletter-msg" role="status" aria-live="polite"></p></div>
 </div></div></section>
@@ -1251,15 +1253,16 @@ html,body{overflow-x:clip!important}html{scrollbar-gutter:stable;overflow-anchor
 .reveal,.reveal[data-slide="left"],.reveal[data-slide="right"],.reveal[data-slide="zoom"],.reveal[data-from="top"]{opacity:0;filter:none!important;transform:translateY(26px)!important;transition:opacity .55s ease,transform .7s cubic-bezier(.16,1,.3,1)!important;will-change:auto}
 .reveal.in{opacity:1;transform:none!important}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important;transition:none!important}#sh-ai-btn{animation:none!important}}
-/* AI bubble: label pill sits LEFT of the bubble (never clipped by the right
-   edge, never over the panel), floats together with the bubble. */
+/* AI bubble: "AI Assistant" label pill sits ABOVE the bubble, not touching
+   it (Zohaib rule, same as ShellHunt site + PWA); mobile shifts it left
+   slightly so the right edge never clips. */
 #sh-ai-btn{right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom))}
-#sh-ai-btn .ai-badge{bottom:auto;left:auto;right:calc(100% + 10px);top:50%;transform:translateY(-50%)}
+#sh-ai-btn .ai-badge{bottom:calc(100% + 10px);left:50%;right:auto;top:auto;transform:translateX(-50%)}
 @media(max-width:900px){.proof-strip{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:640px){.proof-strip{grid-template-columns:1fr 1fr;gap:10px}.proof-strip>div{padding:13px 11px}
 .proof-strip b{font-size:1.15rem}.hero-cta .btn-primary{width:100%;text-align:center}
 #sh-ai-btn{right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom))}
-#sh-ai-btn .ai-badge{transform:translateY(-50%);font-size:10px;padding:4px 9px}}
+#sh-ai-btn .ai-badge{transform:translateX(-40%);font-size:10px;padding:4px 9px}}
 @media(max-width:380px){.proof-strip{grid-template-columns:1fr 1fr}.hero-alt{font-size:.9rem}}
 </style>
 <style>

@@ -3,7 +3,7 @@
 // version; the cache is only an offline fallback. When a new version is
 // published the page shows an "Update available — Refresh" notice; tapping
 // it activates the new worker (SKIP_WAITING) and reloads once.
-var CACHE = 'zohaib-portfolio-v4';
+var CACHE = 'zohaib-portfolio-v5';
 var CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE); }).catch(function () {}));
