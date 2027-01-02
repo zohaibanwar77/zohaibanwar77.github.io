@@ -673,7 +673,10 @@ function rs(){P=profile();var d=Math.min(devicePixelRatio||1,P.dpr);
  var cols=['56,189,248','251,44,93','129,140,248'];nodes=[];
  for(var i=0;i<P.n;i++)nodes.push({x:Math.random()*W,y:Math.random()*H,
   vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:Math.random()*1.8+.8,c:cols[i%3]});}
-var rsT;addEventListener('resize',function(){clearTimeout(rsT);rsT=setTimeout(rs,180)});
+var rsT;addEventListener('resize',function(){clearTimeout(rsT);rsT=setTimeout(function(){
+ /* mobile URL-bar show/hide par sirf height badalti hai: canvas reset karne
+    se background nodes jump karte thay. Width same ho to reset nahi. */
+ if(innerWidth===W&&Math.abs(innerHeight-H)<140)return;rs()},180)});
 addEventListener('scroll',function(){scrolling=true;clearTimeout(scrollT);
  scrollT=setTimeout(function(){scrolling=false},140)},{passive:true});
 if(fine)addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY},{passive:true});
@@ -911,9 +914,13 @@ html{overflow-anchor:none!important;scrollbar-gutter:stable}
 .reveal .card,.reveal .step,.badges .badge{animation:none!important}
 body:before{animation:none!important}
 #particles{opacity:.55}
-#sh-ai-btn{position:fixed;right:18px;bottom:18px;z-index:9999;width:62px;height:62px;border-radius:50%;border:2px solid rgba(125,211,252,.8);background:radial-gradient(circle at 35% 30%,#1e3a8a,#0a0f26 70%);box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 22px rgba(56,189,248,.45);cursor:pointer;display:grid;place-items:center;padding:0}
-#sh-ai-btn:hover{transform:scale(1.06)}
-#sh-ai-btn .ai-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#2563eb,#e11d48);color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em;padding:2px 9px;border-radius:999px;border:2px solid #0a0f26;box-shadow:0 4px 14px rgba(0,0,0,.5);pointer-events:none;z-index:2}
+#sh-ai-btn{position:fixed;right:18px;bottom:18px;z-index:9999;width:62px;height:62px;border-radius:50%;border:2px solid rgba(125,211,252,.8);background:radial-gradient(circle at 35% 30%,#1e3a8a,#0a0f26 70%);box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 22px rgba(56,189,248,.45);cursor:pointer;display:grid;place-items:center;padding:0;animation:shAiFloat 3.2s ease-in-out infinite}
+@keyframes shAiFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+#sh-ai-btn:hover{animation-play-state:paused;box-shadow:0 14px 34px rgba(0,0,0,.6),0 0 30px rgba(56,189,248,.65)}
+#sh-ai-btn[aria-expanded="true"]{animation-play-state:paused}
+#sh-ai-btn .ai-badge{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);white-space:nowrap;background:linear-gradient(90deg,#2563eb,#e11d48);color:#fff;font-size:11px;font-weight:800;letter-spacing:.04em;padding:4px 11px;border-radius:999px;border:2px solid #0a0f26;box-shadow:0 4px 14px rgba(0,0,0,.5);pointer-events:none;z-index:2;transition:opacity .2s}
+#sh-ai-btn[aria-expanded="true"] .ai-badge{opacity:0}
+@media(prefers-reduced-motion:reduce){#sh-ai-btn{animation:none}}
 #sh-ai-btn .dot{position:absolute;top:2px;right:2px;width:13px;height:13px;border-radius:50%;background:#fb2c5d;border:2px solid #0a0f26}
 #sh-ai-panel{position:fixed;right:18px;bottom:92px;z-index:9999;width:min(380px,calc(100vw - 24px));max-height:min(620px,calc(100dvh - 120px));display:none;flex-direction:column;background:linear-gradient(165deg,#101a3d,#0a0f26);border:1px solid rgba(96,140,255,.5);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.65);overflow:hidden;color:#e6eefc;font-family:inherit}
 #sh-ai-panel.open{display:flex}
@@ -929,7 +936,7 @@ body:before{animation:none!important}
 .sh-form input{flex:1;min-width:0;background:#0d1734;border:1px solid rgba(96,140,255,.45);border-radius:12px;color:#fff;padding:11px 12px;font:inherit}
 .sh-form button{background:linear-gradient(90deg,#2563eb,#e11d48);color:#fff;border:0;border-radius:12px;padding:0 16px;font-weight:700;cursor:pointer}
 .sh-discuss{padding:0 16px 14px;font-size:.9rem;color:#9db4d8}.sh-discuss a{color:#38bdf8;font-weight:700}
-@media(max-width:640px){#sh-ai-btn{right:14px;bottom:14px;width:58px;height:58px}#sh-ai-panel{right:12px;bottom:84px}}
+@media(max-width:640px){#sh-ai-btn{right:14px;bottom:14px;width:58px;height:58px}#sh-ai-btn .ai-badge{transform:translateX(-40%)}#sh-ai-panel{right:12px;bottom:84px}}
 
 /* Portfolio performance + responsive stability (Zohaib focus) */
 html{scrollbar-gutter:stable}body{overflow-anchor:none;text-rendering:optimizeLegibility}
@@ -939,13 +946,23 @@ html{scrollbar-gutter:stable}body{overflow-anchor:none;text-rendering:optimizeLe
 #project,#project .reveal,#project img{animation:none!important;transform:none!important;transition:none!important}
 #project img{display:block;aspect-ratio:16/9;width:100%;height:auto}
 img{max-width:100%;height:auto}
+/* Page upar-neechay hilna ROOT CAUSE fix (2027-01-02): hero typing terminal
+   ka output line har cycle mein add/remove hota tha (out.textContent='' phir
+   result), terminal ki height ek line (~24px) badalti thi aur us ke neeche
+   wali poori page khud upar-neechay shift hoti thi — video mein Project
+   section ek line oscillate karta dikha. Ab command + output dono lines ki
+   height hamesha reserved hai: typing chalti rahegi, layout kabhi nahi hilega.
+   Chhoti screen par command/output wrap ho sakta hai, is liye wahan 2+2 lines. */
+.term{min-height:104px}
+.term #term-out{min-height:1.65em}
+@media(max-width:420px){.term{min-height:142px}.term #term-out{min-height:3.3em}}
 @media(max-width:1024px){.wrap{padding:0 20px}.hero{padding:140px 0 80px}}
 @media(max-width:768px){.wrap{padding:0 16px}.hero{padding:120px 0 64px}h2{font-size:clamp(1.6rem,6vw,2.2rem)}}
 @media(max-width:480px){.wrap{padding:0 14px}.hero h1{font-size:clamp(2rem,11vw,2.6rem)}}
 @media(hover:none){*{animation-duration:.01ms!important;transition-duration:.15s!important}}
 </style>
 <button id="sh-ai-btn" type="button" aria-label="Ask AI assistant" aria-expanded="false">
-<svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4l20 7v16c0 15-8.5 26-20 33C20.5 53 12 42 12 27V11z" fill="#12275c" stroke="#38bdf8" stroke-width="3"/><rect x="21" y="24" width="22" height="17" rx="6" fill="#0a0f26" stroke="#fb2c5d" stroke-width="2.5"/><circle cx="27" cy="32" r="2.6" fill="#7dd3fc"/><circle cx="37" cy="32" r="2.6" fill="#7dd3fc"/><path d="M27 38q5 3 10 0" stroke="#7dd3fc" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M32 24v-6" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="15" r="3" fill="#fb2c5d"/></svg><span class="dot"></span><span class="ai-badge">AI</span></button>
+<svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4l20 7v16c0 15-8.5 26-20 33C20.5 53 12 42 12 27V11z" fill="#12275c" stroke="#38bdf8" stroke-width="3"/><rect x="21" y="24" width="22" height="17" rx="6" fill="#0a0f26" stroke="#fb2c5d" stroke-width="2.5"/><circle cx="27" cy="32" r="2.6" fill="#7dd3fc"/><circle cx="37" cy="32" r="2.6" fill="#7dd3fc"/><path d="M27 38q5 3 10 0" stroke="#7dd3fc" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M32 24v-6" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="15" r="3" fill="#fb2c5d"/></svg><span class="dot"></span><span class="ai-badge">AI Assistant</span></button>
 <div id="sh-ai-panel" role="dialog" aria-label="AI assistant">
 <div class="sh-ai-head"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4l20 7v16c0 15-8.5 26-20 33C20.5 53 12 42 12 27V11z" fill="#12275c" stroke="#38bdf8" stroke-width="3"/><rect x="21" y="24" width="22" height="17" rx="6" fill="#0a0f26" stroke="#fb2c5d" stroke-width="2.5"/><circle cx="27" cy="32" r="2.6" fill="#7dd3fc"/><circle cx="37" cy="32" r="2.6" fill="#7dd3fc"/><path d="M27 38q5 3 10 0" stroke="#7dd3fc" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
 <div><b>ShellHunt AI</b><small>Online — ask a question, get a direct answer</small></div>
